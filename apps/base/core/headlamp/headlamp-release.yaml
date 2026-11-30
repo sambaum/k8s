@@ -43,6 +43,14 @@ spec:
       - hosts:
         - headlamp.example.com
         secretName: headlamp-tls
+    securityContext:
+      runAsNonRoot: true
+      privileged: false
+      runAsUser: 100
+      runAsGroup: 101
+      allowPrivilegeEscalation: false
+      seccompProfile:
+        type: RuntimeDefault
     config:
       pluginsDir: /build/plugins
       sessionTTL: null # workaround for bug in 0.40.1
@@ -55,8 +63,8 @@ spec:
     initContainers:
     # Fluxcd Plugin
     - name: headlamp-plugins-flux
-      image: ghcr.io/headlamp-k8s/headlamp-plugin-flux:latest
-      imagePullPolicy: Always
+      image: ghcr.io/headlamp-k8s/headlamp-plugin-flux:v0.7.0
+      imagePullPolicy: IfNotPresent
       command:
       - /bin/sh
       - -c
@@ -66,13 +74,14 @@ spec:
         privileged: false
         runAsUser: 0
         runAsGroup: 0
+        allowPrivilegeEscalation: false
       volumeMounts:
       - mountPath: /build/plugins
         name: headlamp-plugins
       # Cert-Manager Plugin
     - name: headlamp-plugins-cert-manager
-      image: ghcr.io/headlamp-k8s/headlamp-plugin-cert-manager:latest
-      imagePullPolicy: Always
+      image: ghcr.io/headlamp-k8s/headlamp-plugin-cert-manager:v0.1.0
+      imagePullPolicy: IfNotPresent
       command:
       - /bin/sh
       - -c
@@ -82,6 +91,7 @@ spec:
         privileged: false
         runAsUser: 0
         runAsGroup: 0
+        allowPrivilegeEscalation: false
       volumeMounts:
       - mountPath: /build/plugins
         name: headlamp-plugins

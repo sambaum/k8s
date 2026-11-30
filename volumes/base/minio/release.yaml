@@ -24,6 +24,12 @@ spec:
       runAsGroup: 0
       fsGroup: 0
 
+    containerSecurityContext:
+      readOnlyRootFilesystem: false
+      allowPrivilegeEscalation: false
+      seccompProfile:
+        type: RuntimeDefault
+
     mode: standalone
     replicas: 1
     persistence:

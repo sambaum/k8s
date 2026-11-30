@@ -24,6 +24,10 @@ spec:
       user: "sam"
       retention_policy: "90d"
       existingSecret: influxdb-auth
+    securityContext:
+      allowPrivilegeEscalation: false
+      seccompProfile:
+        type: RuntimeDefault
     persistence:
       enabled: true
       useExisting: true
