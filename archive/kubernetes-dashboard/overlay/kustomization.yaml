@@ -1,0 +1,29 @@
+resources:
+- ../base/
+patches:
+- target:
+    kind: Ingress
+    name: dashboard-ingress
+  patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: dashboard.dumpster.int.sambaum.ch
+    - op: replace
+      path: /spec/tls/0/hosts
+      value: [dashboard.dumpster.int.sambaum.ch]
+    - op: replace
+      path: /metadata/annotations/cert-manager.io~1cluster-issuer
+      value: letsencrypt-production
+- target:
+    kind: HelmRelease
+    name: kubernetes-dashboard
+  patch: |-
+    - op: replace
+      path: /spec/values/ingress/hosts/0
+      value: dashboard.dumpster.int.sambaum.ch
+    - op: replace
+      path: /spec/values/ingress/tls/0/hosts/0
+      value: dashboard.dumpster.int.sambaum.ch
+    - op: replace
+      path: /spec/values/ingress/annotations/cert-manager.io~1cluster-issuer
+      value: letsencrypt-production

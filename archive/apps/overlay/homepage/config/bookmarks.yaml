@@ -1,8 +1,0 @@
-# For configuration options and examples, please see:
-# https://gethomepage.dev/en/configs/bookmarks
-
-
-- External Services:
-  - UptimeRobot:
-    - abbr: UR
-      href: https://uptimerobot.com/

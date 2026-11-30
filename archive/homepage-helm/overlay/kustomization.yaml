@@ -1,0 +1,7 @@
+resources:
+- ../base/
+patches:
+- target:
+    kind: HelmRelease
+    name: homepage
+  path: homepage-patch.yaml

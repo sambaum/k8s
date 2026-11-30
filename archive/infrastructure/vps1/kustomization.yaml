@@ -1,4 +1,0 @@
-resources:
-- ../base/namespaces
-- ../base/cert-manager
-- shared-secrets
