@@ -24,6 +24,10 @@ spec:
       runAsGroup: 0
       fsGroup: 0
 
+    mcImage: # chart default quay.io/minio/mc can no longer be pulled; same image as the cleanup cronjob
+      repository: minio/mc
+      tag: RELEASE.2025-08-13T08-35-41Z
+
     containerSecurityContext:
       readOnlyRootFilesystem: false
       allowPrivilegeEscalation: false
