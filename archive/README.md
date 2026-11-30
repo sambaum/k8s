@@ -35,6 +35,7 @@ The manifests are old, so image tags and API versions are stale.
 | photoprism | default |
 | portainer | core |
 | rotki | default |
+| scanopy | default |
 | spotdl | ? |
 | stable-diffusion-k8s | default |
 | tandoor | ? |

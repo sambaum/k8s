@@ -1,0 +1,137 @@
+# Server + Postgres in one pod (as in 4ga Boards). The compose file's bundled
+# daemon is deliberately not deployed: daemons run on normal Linux hosts and are
+# added from the UI, pointing at the ingress URL.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scanopy
+  namespace: default
+  labels:
+    app: scanopy
+  annotations:
+    # image starts as root (uid 0 verified); drops privileges or needs root for volume setup
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: scanopy
+  template:
+    metadata:
+      labels:
+        app: scanopy
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+      - name: init-permissions
+        image: busybox:1.38.0
+        command: [ 'sh', '-c', 'chown -R 70:70 /postgres' ]
+        securityContext:
+          runAsUser: 0
+          allowPrivilegeEscalation: false
+        volumeMounts:
+        - mountPath: /postgres
+          name: config
+          subPath: scanopy/postgres
+      containers:
+      - name: scanopy
+        image: ghcr.io/scanopy/scanopy/server:v0.19.5
+        securityContext: { allowPrivilegeEscalation: false }
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 60072
+        volumeMounts:
+        - mountPath: /data
+          name: config
+          subPath: scanopy/data
+        env:
+        - name: SCANOPY_LOG_LEVEL
+          value: info
+        - name: SCANOPY_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: scanopy-secrets
+              key: SCANOPY_DATABASE_URL
+        - name: SCANOPY_WEB_EXTERNAL_PATH
+          value: /app/static
+        - name: SCANOPY_PUBLIC_URL
+          value: https://scanopy.example.com
+      - name: scanopy-db
+        image: postgres:17-alpine
+        imagePullPolicy: IfNotPresent
+        securityContext: { runAsUser: 70, runAsGroup: 70, runAsNonRoot: true, allowPrivilegeEscalation: false, capabilities: { drop: [ ALL ] } }
+        ports:
+        - containerPort: 5432
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: config
+          subPath: scanopy/postgres
+        env:
+        - name: POSTGRES_DB
+          value: scanopy
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: scanopy-secrets
+              key: POSTGRES_PASSWORD
+      volumes:
+      - name: config
+        persistentVolumeClaim:
+          claimName: local-conf-pvc
+      terminationGracePeriodSeconds: 60
+      dnsConfig:
+        options:
+        - name: ndots
+          value: "1"
+---
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: scanopy-service
+  namespace: default
+spec:
+  selector:
+    app: scanopy
+  ports:
+  - protocol: TCP
+    port: 60072
+    targetPort: 60072
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: scanopy-ingress
+  namespace: default
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+    gethomepage.dev/description: Network discovery and documentation
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/group: Other
+    gethomepage.dev/icon: https://scanopy.net/favicon.ico
+    gethomepage.dev/name: Scanopy
+    gethomepage.dev/pod-selector: app=scanopy
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - 'scanopy.example.com'
+    secretName: scanopy-tls
+  rules:
+  - host: scanopy.example.com
+    http:
+      paths:
+      - pathType: Prefix
+        path: '/'
+        backend:
+          service:
+            name: scanopy-service
+            port:
+              number: 60072

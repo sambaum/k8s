@@ -1,0 +1,23 @@
+resources:
+- ../base/
+patches:
+- target:
+    kind: Deployment
+    name: scanopy
+  patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/env/3/value
+      value: https://scanopy.int.sambaum.ch
+- target:
+    kind: Ingress
+    name: scanopy-ingress
+  patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: scanopy.int.sambaum.ch
+    - op: replace
+      path: /spec/tls/0/hosts/0
+      value: scanopy.int.sambaum.ch
+    - op: replace
+      path: /metadata/annotations/cert-manager.io~1cluster-issuer
+      value: letsencrypt-production
