@@ -15,6 +15,7 @@ spec:
       labels:
         app: metube
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: metube
         image: alexta69/metube:2026.11.24

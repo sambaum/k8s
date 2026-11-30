@@ -15,6 +15,7 @@ spec:
       labels:
         app: duplicati
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: duplicati
         image: linuxserver/duplicati:version-v2.1.0.5_stable_2025-03-04

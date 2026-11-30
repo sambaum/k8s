@@ -15,6 +15,7 @@ spec:
       labels:
         app: stable-diffusion-webui-comfy
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: comfy
         image: goolashe/comfy-sd-webui:20240607

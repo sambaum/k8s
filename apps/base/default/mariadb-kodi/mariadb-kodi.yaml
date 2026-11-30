@@ -17,6 +17,7 @@ spec:
       labels:
         app: mariadb-kodi
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: mariadb
         image: mariadb:13.1.2

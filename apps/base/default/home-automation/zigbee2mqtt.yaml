@@ -15,6 +15,7 @@ spec:
       labels:
         app.kubernetes.io/name: zigbee2mqtt
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: zigbee2mqtt
         image: ghcr.io/koenkk/zigbee2mqtt:2.14.3

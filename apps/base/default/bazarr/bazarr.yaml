@@ -17,6 +17,7 @@ spec:
       labels:
         app: bazarr
     spec:
+      automountServiceAccountToken: false
       initContainers:
       - name: init-permissions
         image: busybox:1.38.0

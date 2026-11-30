@@ -17,6 +17,7 @@ spec:
       labels:
         app: duplicacy
     spec:
+      automountServiceAccountToken: false
       hostname: duplicacy-seebach
       containers:
       - name: duplicacy

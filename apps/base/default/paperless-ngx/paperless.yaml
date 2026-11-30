@@ -17,6 +17,7 @@ spec:
       labels:
         app: paperless
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: paperless
         image: paperlessngx/paperless-ngx:3.5.1

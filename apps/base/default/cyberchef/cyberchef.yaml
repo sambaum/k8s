@@ -15,6 +15,7 @@ spec:
       labels:
         app: cyberchef
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: cyberchef
         image: mpepping/cyberchef:v11.6.0

@@ -15,6 +15,7 @@ spec:
       labels:
         app: httpbin
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: httpbin
         image: mccutchen/go-httpbin:2.26.0

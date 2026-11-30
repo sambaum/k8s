@@ -15,6 +15,7 @@ spec:
       labels:
         app.kubernetes.io/name: mosquitto
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: mosquitto
         image: eclipse-mosquitto:2.0.23

@@ -15,6 +15,7 @@ spec:
       labels:
         app: gatus
     spec:
+      automountServiceAccountToken: false
       initContainers:
       - name: init-config
         image: busybox:1.38.0

@@ -17,6 +17,7 @@ spec:
       labels:
         app: phpipam
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: phpipam
         image: phpipam/phpipam-www:v1.9.2

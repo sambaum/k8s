@@ -17,6 +17,7 @@ spec:
       labels:
         app: gitea
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: gitea
         image: gitea/gitea:28.4.0

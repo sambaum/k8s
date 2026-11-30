@@ -15,6 +15,7 @@ spec:
       labels:
         app: searcharr
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: searcharr
         image: toddrob/searcharr:v3.4.0

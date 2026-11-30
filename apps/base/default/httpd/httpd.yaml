@@ -15,6 +15,7 @@ spec:
       labels:
         app: httpd
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: httpd
         image: httpd:2.4.71

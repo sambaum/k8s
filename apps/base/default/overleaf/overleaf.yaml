@@ -17,6 +17,7 @@ spec:
       labels:
         app: overleaf
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: overleaf
         image: tuetenk0pp/sharelatex-full:6.3.4

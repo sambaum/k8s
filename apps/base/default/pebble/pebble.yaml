@@ -50,6 +50,7 @@ spec:
       labels:
         app: pebble
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: pebble
         image: ghcr.io/letsencrypt/pebble:2.10.3

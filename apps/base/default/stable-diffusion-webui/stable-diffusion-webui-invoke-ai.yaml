@@ -15,6 +15,7 @@ spec:
       labels:
         app: stable-diffusion-webui-invoke-ai
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: invoke-ai
         image: goolashe/invoke-ai:20230416

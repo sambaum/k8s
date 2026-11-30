@@ -15,6 +15,7 @@ spec:
       labels:
         app: podinfo
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: podinfo
         image: stefanprodan/podinfo:6.17.0

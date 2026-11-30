@@ -17,6 +17,7 @@ spec:
       labels:
         app: immich
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: immich
         image: ghcr.io/immich-app/immich-server:v3.4.2

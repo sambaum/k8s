@@ -15,6 +15,7 @@ spec:
       labels:
         app: whoogle
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: whoogle
         image: benbusby/whoogle-search:1.2.4

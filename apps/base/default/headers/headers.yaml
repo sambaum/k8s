@@ -15,6 +15,7 @@ spec:
       labels:
         app: headers
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: headers
         image: kryshakm/headers

@@ -15,6 +15,7 @@ spec:
       labels:
         app: languagetool
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: languagetool
         image: meyay/languagetool:6.8-15

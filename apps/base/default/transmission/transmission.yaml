@@ -17,6 +17,7 @@ spec:
       annotations:
         cni.projectcalico.org/ipv4pools: '["fixed-ipv4-ippool-vpn"]'
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: transmission
         image: linuxserver/transmission:4.1.4

@@ -15,6 +15,7 @@ spec:
       labels:
         app: iptv-merger
     spec:
+      automountServiceAccountToken: false
       initContainers:
       - name: fetch-playlists
         image: alpine:3.24

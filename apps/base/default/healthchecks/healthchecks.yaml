@@ -15,6 +15,7 @@ spec:
       labels:
         app: healthchecks
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: healthchecks
         image: linuxserver/healthchecks:5.0.20261020

@@ -15,6 +15,7 @@ spec:
       labels:
         app: trailarr
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: trailarr
         image: nandyalu/trailarr:0.14.2

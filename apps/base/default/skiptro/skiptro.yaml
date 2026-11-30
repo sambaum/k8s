@@ -15,6 +15,7 @@ spec:
       labels:
         app: skiptro
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: skiptro
         # image: mikesilvo/skiptro:v0.20.3

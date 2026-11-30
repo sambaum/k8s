@@ -15,6 +15,7 @@ spec:
       labels:
         app: handbrake
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: handbrake
         image: zocker160/handbrake-nvenc:18x

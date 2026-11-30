@@ -15,6 +15,7 @@ spec:
       labels:
         app: serge
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: serge
         image: ghcr.io/serge-chat/serge:0.9.0

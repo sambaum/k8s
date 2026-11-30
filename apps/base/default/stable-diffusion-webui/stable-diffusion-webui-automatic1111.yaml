@@ -15,6 +15,7 @@ spec:
       labels:
         app: stable-diffusion-webui-automatic1111
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: automatic1111
         image: goolashe/automatic1111-sd-webui:20240607

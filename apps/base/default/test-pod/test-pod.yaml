@@ -16,6 +16,7 @@ spec:
         app: test-pod
         # annotations: { cni.projectcalico.org/ipv4pools: '["fixed-ipv4-ippool-vpn"]' }
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: test-pod
         image: curlimages/curl

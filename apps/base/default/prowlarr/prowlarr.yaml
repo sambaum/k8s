@@ -15,6 +15,7 @@ spec:
       labels:
         app: prowlarr
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: prowlarr
         image: linuxserver/prowlarr:3.1.0

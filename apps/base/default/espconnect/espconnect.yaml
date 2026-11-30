@@ -15,6 +15,7 @@ spec:
       labels:
         app: espconnect
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: espconnect
         image: ponyony/espconnect:latest

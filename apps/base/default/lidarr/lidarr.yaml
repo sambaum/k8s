@@ -15,6 +15,7 @@ spec:
       labels:
         app: lidarr
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: lidarr
         image: linuxserver/lidarr:3.2.1-develop

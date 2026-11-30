@@ -17,6 +17,7 @@ spec:
       labels:
         app: emby
     spec:
+      automountServiceAccountToken: false
       initContainers:
       - name: init-permissions
         image: busybox:1.38.0

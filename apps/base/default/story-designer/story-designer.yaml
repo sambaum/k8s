@@ -26,6 +26,7 @@ spec:
         polaris.fairwinds.com/notReadOnlyRootFilesystem-exempt: "true"
         polaris.fairwinds.com/privilegeEscalationAllowed-exempt: "true"
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: story-designer
         image: python:3.15-slim
