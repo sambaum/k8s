@@ -99,7 +99,7 @@ spec:
           name: config
           subPath: paperless/redis
       - name: paperless-db
-        image: pgautoupgrade/pgautoupgrade:18.7-debian
+        image: pgautoupgrade/pgautoupgrade:19.0-debian
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
