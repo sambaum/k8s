@@ -6,8 +6,6 @@ metadata:
   labels:
     app: headers
   annotations:
-    # image starts as root (uid 0 verified); drops privileges or needs root for volume setup
-    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
     # upstream publishes no version tags
     polaris.fairwinds.com/tagNotSpecified-exempt: "true"
 spec:

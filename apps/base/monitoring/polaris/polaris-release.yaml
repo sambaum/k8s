@@ -74,6 +74,13 @@ spec:
         rules:
         - runAsRootAllowed
       - controllerNames:
+        # created and owned by MicroK8s / its metrics-server addon, not in this repo; cannot be fixed or removed
+        - microk8s-admin
+        - metrics-server:system:auth-delegator
+        rules:
+        - clusterrolebindingClusterAdmin
+        - clusterrolebindingPodExecAttach
+      - controllerNames:
         # GPU exporter needs privileged access to the NVIDIA device and host driver paths
         - nvidia-gpu-exporter
         rules:
