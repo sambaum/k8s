@@ -16,9 +16,13 @@ spec:
         app: network-multitool
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: network-multitool
         image: wbitt/network-multitool@sha256:98d24ba5e94c74b153603dc4022aa15100ce33bccf7d0d59f8c2a3e088c90471
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
         - containerPort: 80

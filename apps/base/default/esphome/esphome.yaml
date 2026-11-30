@@ -16,9 +16,13 @@ spec:
         app: esphome
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: esphome
         image: ghcr.io/esphome/esphome:2026.11.1
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 6052

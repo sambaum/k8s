@@ -18,10 +18,14 @@ spec:
         app: duplicacy
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       hostname: duplicacy-seebach
       containers:
       - name: duplicacy
         image: saspus/duplicacy-web:v1.8.3
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3875

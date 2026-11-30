@@ -16,9 +16,13 @@ spec:
         app: trailarr
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: trailarr
         image: nandyalu/trailarr:0.14.2
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 7889

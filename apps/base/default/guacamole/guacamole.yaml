@@ -16,9 +16,13 @@ spec:
         app: guacamole
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: guacamole
         image: flcontainers/guacamole:1.6.0
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080

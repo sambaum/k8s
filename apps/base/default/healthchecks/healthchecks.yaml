@@ -16,9 +16,13 @@ spec:
         app: healthchecks
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: healthchecks
         image: linuxserver/healthchecks:5.0.20261020
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8000

@@ -16,9 +16,13 @@ spec:
         app: sabnzbd
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: sabnzbd
         image: linuxserver/sabnzbd:5.1.3
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 6789

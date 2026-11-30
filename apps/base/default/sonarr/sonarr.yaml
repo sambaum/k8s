@@ -16,9 +16,13 @@ spec:
         app: sonarr
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: sonarr
         image: linuxserver/sonarr:4.0.20
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8989

@@ -16,9 +16,13 @@ spec:
         app: lidarr
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: lidarr
         image: linuxserver/lidarr:3.2.1-develop
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8686

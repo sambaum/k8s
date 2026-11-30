@@ -16,9 +16,13 @@ spec:
         app: serge
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: serge
         image: ghcr.io/serge-chat/serge:0.9.0
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8008

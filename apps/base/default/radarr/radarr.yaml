@@ -16,9 +16,13 @@ spec:
         app: radarr
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: radarr
         image: linuxserver/radarr:7.0.3
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 7878

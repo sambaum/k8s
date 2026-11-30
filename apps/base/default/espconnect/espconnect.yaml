@@ -16,9 +16,13 @@ spec:
         app: espconnect
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: espconnect
         image: ponyony/espconnect:latest
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 80

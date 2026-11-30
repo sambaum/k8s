@@ -18,9 +18,13 @@ spec:
         cni.projectcalico.org/ipv4pools: '["fixed-ipv4-ippool-vpn"]'
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: transmission
         image: linuxserver/transmission:4.1.4
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 9091

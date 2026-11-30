@@ -24,9 +24,13 @@ spec:
         polaris.fairwinds.com/privilegeEscalationAllowed-exempt: "true"
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: ynab-bridge
         image: python:3.15-slim
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         command: [ "/app/entrypoint.sh", "serve" ]
         env:

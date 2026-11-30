@@ -18,9 +18,13 @@ spec:
         app: gitea
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: gitea
         image: gitea/gitea:28.4.0
+        securityContext: { allowPrivilegeEscalation: false }
         ports:
         - containerPort: 3000
         - containerPort: 22
