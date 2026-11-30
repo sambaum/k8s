@@ -37,7 +37,10 @@ spec:
         - name: IPAM_DATABASE_HOST
           value: 'phpipam-mariadb'
         - name: IPAM_DATABASE_PASS
-          value: 'my_secret_phpipam_pass'
+          valueFrom:
+            secretKeyRef:
+              name: phpipam-secrets
+              key: IPAM_DATABASE_PASS
         - name: IPAM_DATABASE_WEBHOST
           value: '%'
         - name: IPAM_BASE
@@ -56,7 +59,10 @@ spec:
         - name: IPAM_DATABASE_HOST
           value: 'phpipam-mariadb'
         - name: IPAM_DATABASE_PASS
-          value: 'my_secret_phpipam_pass'
+          valueFrom:
+            secretKeyRef:
+              name: phpipam-secrets
+              key: IPAM_DATABASE_PASS
         - name: SCAN_INTERVAL
           value: '1h'
       - name: phpipam-mariadb
@@ -69,7 +75,10 @@ spec:
           subPath: phpipam/mariadb
         env:
         - name: MYSQL_ROOT_PASSWORD
-          value: 'my_secret_mysql_root_pass'
+          valueFrom:
+            secretKeyRef:
+              name: phpipam-secrets
+              key: MYSQL_ROOT_PASSWORD
       volumes:
       - name: config
         persistentVolumeClaim:
