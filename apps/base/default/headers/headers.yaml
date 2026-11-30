@@ -16,9 +16,13 @@ spec:
         app: headers
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: headers
         image: kryshakm/headers
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
         - containerPort: 80

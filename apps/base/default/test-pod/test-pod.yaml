@@ -17,9 +17,13 @@ spec:
         # annotations: { cni.projectcalico.org/ipv4pools: '["fixed-ipv4-ippool-vpn"]' }
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: test-pod
         image: curlimages/curl
+        securityContext: { allowPrivilegeEscalation: false }
         command: [ '/bin/sh', '-c', '--' ]
         args: [ 'while true; do echo sleep; sleep 5; done;' ]
         imagePullPolicy: Always

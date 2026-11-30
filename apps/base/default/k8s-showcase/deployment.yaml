@@ -14,10 +14,14 @@ spec:
         app: showcase
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       enableServiceLinks: false
       containers:
       - name: app
         image: busybox:1.38.0
+        securityContext: { allowPrivilegeEscalation: false }
         command: [ "/bin/sh", "-c" ]
         args: [ "/scripts/showcase-script.sh" ]
         env:

@@ -16,9 +16,13 @@ spec:
         app: languagetool
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: languagetool
         image: meyay/languagetool:6.8-15
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8081

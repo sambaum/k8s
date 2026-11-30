@@ -16,10 +16,14 @@ spec:
         app: skiptro
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: skiptro
         # image: mikesilvo/skiptro:v0.20.3
         image: mikesilvo/skiptro:v1.4.0
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /root/.config/Skiptro

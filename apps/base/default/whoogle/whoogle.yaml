@@ -16,9 +16,13 @@ spec:
         app: whoogle
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: whoogle
         image: benbusby/whoogle-search:1.2.4
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
         - containerPort: 5000

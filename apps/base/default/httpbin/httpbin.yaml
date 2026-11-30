@@ -16,9 +16,13 @@ spec:
         app: httpbin
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: httpbin
         image: mccutchen/go-httpbin:2.26.0
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
         - containerPort: 8080

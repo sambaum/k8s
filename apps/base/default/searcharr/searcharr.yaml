@@ -16,9 +16,13 @@ spec:
         app: searcharr
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: searcharr
         image: toddrob/searcharr:v3.4.0
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /app/data
