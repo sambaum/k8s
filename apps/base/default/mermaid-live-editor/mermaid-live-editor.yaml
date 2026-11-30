@@ -26,9 +26,20 @@ spec:
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080
+        volumeMounts:
+        # stock nginx image: non-root needs writable cache and pid locations
+        - name: nginx-cache
+          mountPath: /var/cache/nginx
+        - name: nginx-run
+          mountPath: /var/run
         env:
         - name: TZ
           value: 'Europe/Zurich'
+      volumes:
+      - name: nginx-cache
+        emptyDir: {}
+      - name: nginx-run
+        emptyDir: {}
       dnsConfig:
         options:
         - name: ndots
