@@ -16,12 +16,16 @@ spec:
         app: fourgaboards
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
       - name: init-permissions
         image: busybox:1.38.0
         command: [ 'sh', '-c', 'chown -R 999:999 /postgres' ]
         securityContext:
           runAsUser: 0
+          allowPrivilegeEscalation: false
         volumeMounts:
         - mountPath: /postgres
           name: config

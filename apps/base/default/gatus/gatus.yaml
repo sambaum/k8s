@@ -16,12 +16,16 @@ spec:
         app: gatus
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
       - name: init-config
         image: busybox:1.38.0
         imagePullPolicy: IfNotPresent
         securityContext:
           runAsUser: 0
+          allowPrivilegeEscalation: false
         command:
         - /bin/sh
         - -c
@@ -38,6 +42,7 @@ spec:
         image: twinproduction/gatus:v5.38.0
         securityContext:
           runAsUser: 0
+          allowPrivilegeEscalation: false
           runAsGroup: 0
         env:
         - name: GATUS_CONFIG_PATH

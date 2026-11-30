@@ -16,6 +16,9 @@ spec:
         app: cyberchef
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: cyberchef
         image: mpepping/cyberchef:v11.6.0

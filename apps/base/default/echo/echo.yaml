@@ -16,6 +16,9 @@ spec:
         app: echo
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: echo
         image: mendhak/http-https-echo:43

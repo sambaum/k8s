@@ -20,11 +20,15 @@ spec:
     spec:
       serviceAccountName: homepage
       automountServiceAccountToken: true
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       dnsPolicy: ClusterFirst
       enableServiceLinks: true
       containers:
       - name: homepage
         image: "ghcr.io/gethomepage/homepage:v2.8.0"
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
