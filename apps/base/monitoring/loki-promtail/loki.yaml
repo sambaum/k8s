@@ -2,6 +2,9 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: loki
+  annotations:
+    # fix-permissions init container chowns the data dir as root
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
 spec:
   serviceName: "loki"
   replicas: 1

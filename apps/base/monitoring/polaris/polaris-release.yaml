@@ -46,6 +46,10 @@ spec:
         topologySpreadConstraint: ignore # relevant for multi-node HA deployments.
         priorityClassNotSet: ignore # for contention between critical and non-critical workloads. Can be handles reactively on this cluster.
         pullPolicyNotAlways: ignore # we always use images tags, which are then updated by Renovate.
+        notReadOnlyRootFilesystem: ignore # nearly every image writes to its root filesystem; readonly would need emptyDir mounts per app.
+        insecureCapabilities: ignore # dropping ALL breaks s6/linuxserver images; where it works it is set per app.
+        missingPodDisruptionBudget: ignore # single node, nothing to disrupt gracefully.
+        metadataAndInstanceMismatched: ignore # naming/label convention only.
       exemptions:
       - containerNames:
         # init containers to set up files/permissions, need root access
@@ -61,6 +65,22 @@ spec:
       - controllerNames:
         # Helm chart managed
         - kube-prometheus-stack-prometheus-node-exporter
+      - controllerNames:
+        # Helm charts without a non-root option or annotation hook; image/user is chart-managed
+        - kube-prometheus-stack-grafana
+        - minio
+        - influxdb2
+        - headlamp
+        rules:
+        - runAsRootAllowed
+      - controllerNames:
+        # GPU exporter needs privileged access to the NVIDIA device and host driver paths
+        - nvidia-gpu-exporter
+        rules:
+        - runAsPrivileged
+        - runAsRootAllowed
+        - privilegeEscalationAllowed
+        - hostPathSet
     additionalExemptions:
     - namespace: kube-system
     - namespace: openebs

@@ -5,6 +5,9 @@ metadata:
   namespace: monitoring
   labels:
     app: graphite-exporter
+  annotations:
+    # runs as root (uid 0 verified); needs root or the image has no non-root user
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
 spec:
   replicas: 1
   selector:

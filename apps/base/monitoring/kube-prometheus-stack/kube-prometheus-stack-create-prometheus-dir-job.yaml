@@ -3,6 +3,15 @@ kind: Job
 metadata:
   name: create-prometheus-dir
   namespace: monitoring
+  annotations:
+    # one-shot job that creates and chowns a hostPath directory
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
+    # creates the prometheus data directory on the host
+    polaris.fairwinds.com/hostPathSet-exempt: "true"
+    # one-shot root job; template is immutable on a live Job
+    polaris.fairwinds.com/privilegeEscalationAllowed-exempt: "true"
+    # one-shot job, unpinned busybox
+    polaris.fairwinds.com/tagNotSpecified-exempt: "true"
 spec:
   template:
     spec:
