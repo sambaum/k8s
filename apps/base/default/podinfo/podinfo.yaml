@@ -22,7 +22,7 @@ spec:
       containers:
       - name: podinfo
         image: stefanprodan/podinfo:6.17.0
-        securityContext: { runAsNonRoot: true, allowPrivilegeEscalation: false }
+        securityContext: { runAsNonRoot: true, runAsUser: 100, allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
         - containerPort: 9898

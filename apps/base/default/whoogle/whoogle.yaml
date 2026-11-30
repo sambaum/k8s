@@ -22,7 +22,7 @@ spec:
       containers:
       - name: whoogle
         image: benbusby/whoogle-search:1.2.4
-        securityContext: { runAsNonRoot: true, allowPrivilegeEscalation: false }
+        securityContext: { runAsNonRoot: true, runAsUser: 927, allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
         - containerPort: 5000

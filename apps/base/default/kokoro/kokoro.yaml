@@ -41,7 +41,7 @@ spec:
       containers:
       - name: kokoro-fastapi
         image: ghcr.io/remsky/kokoro-fastapi-cpu:v0.10.0
-        securityContext: { runAsNonRoot: true, allowPrivilegeEscalation: false }
+        securityContext: { runAsNonRoot: true, runAsUser: 1000, allowPrivilegeEscalation: false }
         env:
         - name: TZ
           value: Europe/Zurich
