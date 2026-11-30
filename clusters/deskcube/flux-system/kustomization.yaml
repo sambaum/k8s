@@ -3,3 +3,14 @@ kind: Kustomization
 resources:
 - gotk-components.yaml
 - gotk-sync.yaml
+patches:
+- target:
+    kind: ClusterRoleBinding
+    name: cluster-reconciler-flux-system
+  patch: |-
+    - op: add
+      path: /metadata/annotations
+      value:
+        # Flux reconciles arbitrary cluster resources, so it needs cluster-admin
+        polaris.fairwinds.com/clusterrolebindingClusterAdmin-exempt: "true"
+        polaris.fairwinds.com/clusterrolebindingPodExecAttach-exempt: "true"
