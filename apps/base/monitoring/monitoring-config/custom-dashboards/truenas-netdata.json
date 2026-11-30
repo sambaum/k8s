@@ -4,20 +4,20 @@
   "metadata": {
     "name": "truenas-scale",
     "namespace": "default",
-    "uid": "dc94b2f2-a709-43e5-b9f9-d3a11e8fa7f3",
-    "resourceVersion": "1782902129113000",
+    "uid": "31857d57-e56e-4dd5-98cc-4fb744114a29",
+    "resourceVersion": "1790252454917997",
     "generation": 1,
-    "creationTimestamp": "2026-07-01T10:35:28Z",
+    "creationTimestamp": "2026-09-24T12:20:54Z",
     "labels": {
-      "grafana.app/deprecatedInternalID": "612010534580224"
+      "grafana.app/deprecatedInternalID": "4419916755914752"
     },
     "annotations": {
       "grafana.app/createdBy": "access-policy:service",
       "grafana.app/managedBy": "classic-file-provisioning",
       "grafana.app/managerId": "sidecarProvider",
-      "grafana.app/sourceChecksum": "8e217ba9d969e318f28eb651b1a0fb6d",
+      "grafana.app/sourceChecksum": "438571e03be234efce17e252cdbbcb9a",
       "grafana.app/sourcePath": "/tmp/dashboards/truenas-netdata.json",
-      "grafana.app/sourceTimestamp": "1782902116000",
+      "grafana.app/sourceTimestamp": "1790252454000",
       "grafana.app/folder": ""
     }
   },
@@ -2817,7 +2817,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -2937,7 +2937,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -3030,6 +3030,7 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
+                    "fixedColor": "#73BF69",
                     "mode": "palette-classic"
                   },
                   "custom": {
@@ -3070,7 +3071,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -3191,7 +3192,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -3278,7 +3279,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -3602,7 +3603,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -3926,6 +3927,7 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
+                    "fixedColor": "#73BF69",
                     "mode": "palette-classic"
                   },
                   "custom": {
@@ -4001,7 +4003,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4071,6 +4073,7 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
+                    "fixedColor": "#73BF69",
                     "mode": "palette-classic"
                   },
                   "custom": {
@@ -4113,7 +4116,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4224,7 +4227,7 @@
                 "textMode": "auto"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4403,10 +4406,11 @@
                 },
                 "showUnfilled": true,
                 "sizing": "manual",
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4541,10 +4545,11 @@
                 },
                 "showUnfilled": true,
                 "sizing": "manual",
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4676,7 +4681,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4818,7 +4823,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -5053,7 +5058,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -5141,7 +5146,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },

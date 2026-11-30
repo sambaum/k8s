@@ -4,20 +4,21 @@
   "metadata": {
     "name": "compute-pods-sam",
     "namespace": "default",
-    "uid": "d66c3e31-39af-4d81-9534-f7f2c0d0e543",
-    "resourceVersion": "1782393517570991",
+    "uid": "5a7bb9de-bc2a-42e6-9155-e5ab4918cc19",
+    "resourceVersion": "1795686399793987",
     "generation": 1,
-    "creationTimestamp": "2026-06-25T13:18:37Z",
+    "creationTimestamp": "2026-11-26T09:46:39Z",
     "labels": {
-      "grafana.app/deprecatedInternalID": "2982341808119808"
+      "grafana.app/deprecatedInternalID": "189935737487360"
     },
     "annotations": {
       "grafana.app/createdBy": "access-policy:service",
       "grafana.app/managedBy": "classic-file-provisioning",
       "grafana.app/managerId": "sidecarProvider",
-      "grafana.app/sourceChecksum": "5fe2ede9f84aff6bbfb1c4787e39bc61",
+      "grafana.app/sourceChecksum": "b10d88b594919f32039c547aa1a33aaa",
       "grafana.app/sourcePath": "/tmp/dashboards/node-pods-sam.json",
-      "grafana.app/sourceTimestamp": "1782393517000",
+      "grafana.app/sourceTimestamp": "1795686399000",
+      "grafana.app/updatedBy": "access-policy:service",
       "grafana.app/folder": ""
     }
   },
@@ -223,7 +224,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -313,7 +314,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -400,7 +401,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -487,7 +488,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -613,7 +614,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -739,7 +740,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -1086,7 +1087,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -1220,7 +1221,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -1373,7 +1374,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },

@@ -4,20 +4,20 @@
   "metadata": {
     "name": "abc4ae8a-f097-482d-ad73-5bfcedc92ae3",
     "namespace": "default",
-    "uid": "c67d2506-fdfb-4a3a-a5e0-d56c49090b6c",
-    "resourceVersion": "1782902136198015",
+    "uid": "84176ce9-a8bb-4dd6-ba85-7b5dd1d0d1d6",
+    "resourceVersion": "1783705850809013",
     "generation": 1,
-    "creationTimestamp": "2026-07-01T10:35:36Z",
+    "creationTimestamp": "2026-07-10T17:50:50Z",
     "labels": {
-      "grafana.app/deprecatedInternalID": "612043317260288"
+      "grafana.app/deprecatedInternalID": "3983066722709504"
     },
     "annotations": {
       "grafana.app/createdBy": "access-policy:service",
       "grafana.app/managedBy": "classic-file-provisioning",
       "grafana.app/managerId": "sidecarProvider",
-      "grafana.app/sourceChecksum": "91727d8cac400b3a68e4d5b452d91569",
+      "grafana.app/sourceChecksum": "8b268682ead5d3c9d9acdad8d5f0450e",
       "grafana.app/sourcePath": "/tmp/dashboards/mikrotik.json",
-      "grafana.app/sourceTimestamp": "1782902116000",
+      "grafana.app/sourceTimestamp": "1783705850000",
       "grafana.app/folder": ""
     }
   },
@@ -1505,7 +1505,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -1718,7 +1718,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -1801,7 +1801,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -2232,7 +2232,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -2370,7 +2370,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -2541,10 +2541,11 @@
                 "showUnfilled": true,
                 "sizing": "auto",
                 "text": {},
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -2690,7 +2691,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -2942,7 +2943,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -3490,7 +3491,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -3658,7 +3659,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -3808,10 +3809,11 @@
               "options": {
                 "cellHeight": "sm",
                 "showHeader": true,
-                "sortBy": []
+                "sortBy": [],
+                "zebraStriping": false
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -3979,7 +3981,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4196,7 +4198,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4380,10 +4382,11 @@
                     "desc": true,
                     "displayName": "rx_signal"
                   }
-                ]
+                ],
+                "zebraStriping": false
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4651,10 +4654,11 @@
                 "showUnfilled": true,
                 "sizing": "auto",
                 "text": {},
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4776,10 +4780,11 @@
                 "showUnfilled": true,
                 "sizing": "auto",
                 "text": {},
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -4923,7 +4928,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -5029,10 +5034,11 @@
                 "showUnfilled": true,
                 "sizing": "auto",
                 "text": {},
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -5137,10 +5143,11 @@
               },
               "options": {
                 "cellHeight": "sm",
-                "showHeader": true
+                "showHeader": true,
+                "zebraStriping": false
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -5318,7 +5325,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -5423,7 +5430,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -5553,7 +5560,7 @@
                 "textMode": "auto"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -5650,7 +5657,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -5795,7 +5802,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -6046,7 +6053,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -6188,7 +6195,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -6330,7 +6337,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -6512,10 +6519,11 @@
                     "desc": true,
                     "displayName": "rx_signal"
                   }
-                ]
+                ],
+                "zebraStriping": false
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -6621,10 +6629,11 @@
                 "showUnfilled": true,
                 "sizing": "auto",
                 "text": {},
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -6737,7 +6746,7 @@
                 "textMode": "auto"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -6843,10 +6852,11 @@
                 "showUnfilled": true,
                 "sizing": "auto",
                 "text": {},
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -6943,7 +6953,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -7112,7 +7122,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -7237,7 +7247,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -7454,7 +7464,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -7752,7 +7762,7 @@
                 }
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -7870,10 +7880,11 @@
                 "showUnfilled": true,
                 "sizing": "auto",
                 "text": {},
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -8347,10 +8358,11 @@
                     "desc": true,
                     "displayName": "active_address"
                   }
-                ]
+                ],
+                "zebraStriping": false
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -8714,7 +8726,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -8873,10 +8885,11 @@
               "options": {
                 "cellHeight": "sm",
                 "showHeader": true,
-                "sortBy": []
+                "sortBy": [],
+                "zebraStriping": false
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       },
@@ -9149,10 +9162,11 @@
                     "desc": false,
                     "displayName": "name"
                   }
-                ]
+                ],
+                "zebraStriping": false
               }
             },
-            "version": "13.0.2"
+            "version": "13.3.2"
           }
         }
       }
