@@ -17,6 +17,7 @@ spec:
       labels:
         app: influxdbv1
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: influxdbv1
         image: influxdb:1.13.2

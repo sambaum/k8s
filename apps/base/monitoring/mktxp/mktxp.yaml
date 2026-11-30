@@ -15,6 +15,7 @@ spec:
       labels:
         app: mktxp
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: mktxp
         image: ghcr.io/akpw/mktxp:2.1.1

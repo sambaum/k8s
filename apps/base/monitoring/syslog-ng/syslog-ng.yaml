@@ -15,6 +15,7 @@ spec:
       labels:
         app: syslog-ng
     spec:
+      automountServiceAccountToken: false
       initContainers:
       containers:
       - name: syslog-ng

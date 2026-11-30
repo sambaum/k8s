@@ -15,6 +15,7 @@ spec:
       labels:
         app: graphite-exporter
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: graphite-exporter
         image: prom/graphite-exporter:v0.17.0

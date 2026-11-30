@@ -13,6 +13,7 @@ spec:
       labels:
         app: loki
     spec:
+      automountServiceAccountToken: false
       initContainers:
       - name: fix-permissions
         image: busybox

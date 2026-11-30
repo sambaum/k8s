@@ -15,6 +15,7 @@ spec:
       labels:
         app: thanos
     spec:
+      automountServiceAccountToken: false
       volumes:
       - name: objstore
         secret:

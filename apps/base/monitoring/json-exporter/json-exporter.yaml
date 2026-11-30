@@ -15,6 +15,7 @@ spec:
       labels:
         app: json-exporter
     spec:
+      automountServiceAccountToken: false
       containers:
       - name: json-exporter
         image: quay.io/prometheuscommunity/json-exporter:v0.8.0
