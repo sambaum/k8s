@@ -36,7 +36,7 @@ spec:
           gethomepage.dev/group: More Apps
           gethomepage.dev/icon: kubernetes.svg
           gethomepage.dev/name: Polaris Dashboard
-          gethomepage.dev/pod-selector: app.kubernetes.io/name=polaris-dashboard
+          gethomepage.dev/pod-selector: app.kubernetes.io/name=polaris,component=dashboard
           monitoring.gatus.dev/path: /health
     mergeConfig: true
     config:
