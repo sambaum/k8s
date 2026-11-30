@@ -2,6 +2,15 @@ resources:
 - ../../../base/default/radarr/
 patches:
 - target:
+    kind: Deployment
+    name: radarr
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: RADARR__SERVER__ALLOWEDHOSTS
+        value: radarr.int.sambaum.ch,radarr-service
+- target:
     kind: Ingress
     name: radarr-ingress
   patch: |-

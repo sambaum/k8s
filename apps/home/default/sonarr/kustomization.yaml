@@ -2,6 +2,15 @@ resources:
 - ../../../base/default/sonarr/
 patches:
 - target:
+    kind: Deployment
+    name: sonarr
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: SONARR__SERVER__ALLOWEDHOSTS
+        value: sonarr.int.sambaum.ch,sonarr-service
+- target:
     kind: Ingress
     name: sonarr-ingress
   patch: |-

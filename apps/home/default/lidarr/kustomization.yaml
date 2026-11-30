@@ -2,6 +2,15 @@ resources:
 - ../../../base/default/lidarr/
 patches:
 - target:
+    kind: Deployment
+    name: lidarr
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: LIDARR__SERVER__ALLOWEDHOSTS
+        value: lidarr.int.sambaum.ch,lidarr-service
+- target:
     kind: Ingress
     name: lidarr-ingress
   patch: |-

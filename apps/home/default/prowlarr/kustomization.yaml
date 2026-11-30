@@ -2,6 +2,15 @@ resources:
 - ../../../base/default/prowlarr/
 patches:
 - target:
+    kind: Deployment
+    name: prowlarr
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: PROWLARR__SERVER__ALLOWEDHOSTS
+        value: prowlarr.int.sambaum.ch,prowlarr-service
+- target:
     kind: Ingress
     name: prowlarr-ingress
   patch: |-
