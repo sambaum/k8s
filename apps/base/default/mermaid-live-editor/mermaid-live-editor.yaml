@@ -22,7 +22,7 @@ spec:
       containers:
       - name: mermaid-live-editor
         image: ghcr.io/mermaid-js/mermaid-live-editor@sha256:65bea9dafcc181cbd98a8507f1aa17b3551069f1b2859db80d0c98df6c21463a
-        securityContext: { allowPrivilegeEscalation: false }
+        securityContext: { runAsNonRoot: true, runAsUser: 101, allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8080

@@ -5,6 +5,9 @@ metadata:
   namespace: default
   labels:
     app: httpd
+  annotations:
+    # binds port 80 as root and then drops to the daemon user
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
 spec:
   replicas: 1
   selector:

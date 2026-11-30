@@ -5,6 +5,9 @@ metadata:
   namespace: default
   labels:
     app: metube
+  annotations:
+    # entrypoint starts as root and maps UID/GID onto the NAS downloads share
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
 spec:
   replicas: 1
   selector:

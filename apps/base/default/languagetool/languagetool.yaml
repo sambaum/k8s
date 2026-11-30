@@ -5,6 +5,9 @@ metadata:
   namespace: default
   labels:
     app: languagetool
+  annotations:
+    # entrypoint starts as root and maps MAP_UID/MAP_GID onto root-owned data volumes
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
 spec:
   replicas: 1
   selector:

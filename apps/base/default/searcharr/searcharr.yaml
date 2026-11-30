@@ -5,6 +5,9 @@ metadata:
   namespace: default
   labels:
     app: searcharr
+  annotations:
+    # writes to existing root-owned data volumes
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
 spec:
   replicas: 1
   selector:

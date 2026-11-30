@@ -8,6 +8,8 @@ metadata:
   annotations:
     # upstream publishes no version tags
     polaris.fairwinds.com/tagNotSpecified-exempt: "true"
+    # unprivileged tag exists but its uid and listen port are undocumented; test helper only
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
 spec:
   replicas: 1
   selector:

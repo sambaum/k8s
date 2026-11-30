@@ -22,7 +22,7 @@ spec:
       containers:
       - name: httpbin
         image: mccutchen/go-httpbin:2.26.0
-        securityContext: { allowPrivilegeEscalation: false }
+        securityContext: { runAsNonRoot: true, runAsUser: 65532, allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
         - containerPort: 8080
