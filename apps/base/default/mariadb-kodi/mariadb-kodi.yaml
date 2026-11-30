@@ -18,9 +18,13 @@ spec:
         app: mariadb-kodi
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: mariadb
         image: mariadb:13.1.2
+        securityContext: { allowPrivilegeEscalation: false }
         ports:
         - containerPort: 3306
         volumeMounts:
@@ -44,6 +48,7 @@ spec:
           value: '1000'
       - name: mariadb-kodi-phpmyadmin
         image: phpmyadmin:5.2.3
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
         - containerPort: 80

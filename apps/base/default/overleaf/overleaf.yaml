@@ -18,9 +18,13 @@ spec:
         app: overleaf
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: overleaf
         image: tuetenk0pp/sharelatex-full:6.3.4
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 80
@@ -56,6 +60,7 @@ spec:
               key: OVERLEAF_INVITE_TOKEN_SECRET
       - name: mongo
         image: mongo:8.3
+        securityContext: { allowPrivilegeEscalation: false }
         args:
         - "--replSet"
         - "overleaf"
@@ -75,6 +80,7 @@ spec:
           subPath: overleaf/mongodb
       - name: redis
         image: redis:8.12.0
+        securityContext: { allowPrivilegeEscalation: false }
         args: ["redis-server", "--hz", "1", "--dynamic-hz", "no"] # default hz=10 runs serverCron 10×/s; 1Hz is the minimum for an idle instance
         ports:
         - containerPort: 6379

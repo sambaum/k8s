@@ -18,9 +18,13 @@ spec:
         app: phpipam
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: phpipam
         image: phpipam/phpipam-www:v1.9.2
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 80
@@ -41,6 +45,7 @@ spec:
           value: "1"
       - name: phpipam-cron
         image: phpipam/phpipam-cron:v1.9.2
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         env:
         - name: TZ
@@ -53,6 +58,7 @@ spec:
           value: '1h'
       - name: phpipam-mariadb
         image: mariadb:13.1.2
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /var/lib/mysql

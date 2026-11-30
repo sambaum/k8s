@@ -18,9 +18,13 @@ spec:
         app: paperless
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: paperless
         image: paperlessngx/paperless-ngx:3.5.1
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8000
@@ -87,6 +91,7 @@ spec:
           value: '{"invalidate_digital_signatures": true}'
       - name: paperless-broker
         image: redis:8.12.0
+        securityContext: { allowPrivilegeEscalation: false }
         ports:
         - containerPort: 6379
         volumeMounts:
@@ -95,6 +100,7 @@ spec:
           subPath: paperless/redis
       - name: paperless-db
         image: pgautoupgrade/pgautoupgrade:18.7-debian
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 5432

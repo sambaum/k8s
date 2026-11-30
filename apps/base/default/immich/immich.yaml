@@ -18,9 +18,13 @@ spec:
         app: immich
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: immich
         image: ghcr.io/immich-app/immich-server:v3.4.2
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 2283
@@ -71,6 +75,7 @@ spec:
 
       - name: immich-folder-album-creator-fotos
         image: salvoxia/immich-folder-album-creator:2.0.3
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /mnt/photos
@@ -104,6 +109,7 @@ spec:
 
       - name: immich-folder-album-creator-videos
         image: salvoxia/immich-folder-album-creator:2.0.3
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /mnt/videos
@@ -148,6 +154,7 @@ spec:
       # https://docs.immich.app/administration/backup-and-restore/
       - name: immich-db
         image: ghcr.io/immich-app/postgres:18-vectorchord0.5.3-pgvector0.8.1
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -177,6 +184,7 @@ spec:
           failureThreshold: 3
       - name: immich-redis
         image: valkey/valkey:8-bookworm
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 6379
