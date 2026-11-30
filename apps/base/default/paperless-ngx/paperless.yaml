@@ -5,6 +5,11 @@ metadata:
   namespace: default
   labels:
     app: paperless
+  annotations:
+    # image starts as root (uid 0 verified); drops privileges or needs root for volume setup
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
+    # plaintext value is a pod-local database password (sidecar, localhost only)
+    polaris.fairwinds.com/sensitiveContainerEnvVar-exempt: "true"
 spec:
   replicas: 1
   strategy:

@@ -5,6 +5,11 @@ metadata:
   namespace: default
   labels:
     app: immich
+  annotations:
+    # image starts as root (uid 0 verified); drops privileges or needs root for volume setup
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
+    # plaintext value is a pod-local database password (sidecar, localhost only)
+    polaris.fairwinds.com/sensitiveContainerEnvVar-exempt: "true"
 spec:
   replicas: 1
   strategy:
@@ -75,7 +80,7 @@ spec:
 
       - name: immich-folder-album-creator-fotos
         image: salvoxia/immich-folder-album-creator:2.0.3
-        securityContext: { allowPrivilegeEscalation: false }
+        securityContext: { runAsNonRoot: true, allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /mnt/photos
@@ -109,7 +114,7 @@ spec:
 
       - name: immich-folder-album-creator-videos
         image: salvoxia/immich-folder-album-creator:2.0.3
-        securityContext: { allowPrivilegeEscalation: false }
+        securityContext: { runAsNonRoot: true, allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - mountPath: /mnt/videos

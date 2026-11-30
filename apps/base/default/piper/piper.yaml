@@ -28,6 +28,9 @@ metadata:
   namespace: default
   labels:
     app.kubernetes.io/name: piper
+  annotations:
+    # image starts as root (uid 0 verified); drops privileges or needs root for volume setup
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
 spec:
   replicas: 1
   selector:

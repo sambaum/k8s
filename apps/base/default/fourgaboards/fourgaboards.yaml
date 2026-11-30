@@ -5,6 +5,9 @@ metadata:
   namespace: default
   labels:
     app: fourgaboards
+  annotations:
+    # plaintext value is a pod-local database password (sidecar, localhost only)
+    polaris.fairwinds.com/sensitiveContainerEnvVar-exempt: "true"
 spec:
   replicas: 1
   selector:
