@@ -16,9 +16,13 @@ spec:
         app: mktxp
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: mktxp
         image: ghcr.io/akpw/mktxp:2.1.1
+        securityContext: { allowPrivilegeEscalation: false }
         # args:
         # - "--config.file=/etc/mktxp/config.yml"
         imagePullPolicy: IfNotPresent

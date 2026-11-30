@@ -16,6 +16,9 @@ spec:
         app: json-exporter
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: json-exporter
         image: quay.io/prometheuscommunity/json-exporter:v0.8.0
@@ -23,6 +26,7 @@ spec:
         - "--config.file=/etc/json-exporter/config.yml"
         securityContext:
           runAsUser: 0
+          allowPrivilegeEscalation: false
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 7979

@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: espconnect
-        image: ponyony/espconnect:latest
+        image: ponyony/espconnect:v1.1.25
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:

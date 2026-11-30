@@ -16,10 +16,14 @@ spec:
         app: syslog-ng
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       initContainers:
       containers:
       - name: syslog-ng
         image: linuxserver/syslog-ng:4.11.0
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
         - name: syslog-ng-config-vol

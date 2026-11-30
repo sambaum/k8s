@@ -16,9 +16,13 @@ spec:
         app: nut-http
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: nut-http
         image: deetoreu/nut-http@sha256:6df1970ccdddf3e46093e4cd5c675c943c6a3a4e21ac8a03ed930227451c2193
+        securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3001
