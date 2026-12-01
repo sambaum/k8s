@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: zigbee2mqtt
-        image: ghcr.io/koenkk/zigbee2mqtt:2.14.3
+        image: ghcr.io/koenkk/zigbee2mqtt:2.14.4
         securityContext: { allowPrivilegeEscalation: false }
         env:
         - name: TZ
