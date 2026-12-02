@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: esphome
-        image: ghcr.io/esphome/esphome:2026.11.1
+        image: ghcr.io/esphome/esphome:2026.11.2
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
