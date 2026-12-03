@@ -99,7 +99,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: kokoro
-        image: ghcr.io/roryeckel/wyoming_openai:0.9.1
+        image: ghcr.io/roryeckel/wyoming_openai:0.10.0
         securityContext: { allowPrivilegeEscalation: false }
         env:
         - name: TZ
