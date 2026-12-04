@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       initContainers:
       - name: fetch-playlists
-        image: alpine:3.24
+        image: alpine:3.25
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         command: ["/bin/sh", "/scripts/merge.sh"]
@@ -44,7 +44,7 @@ spec:
           name: config
           subPath: default.conf
       - name: refresh
-        image: alpine:3.24
+        image: alpine:3.25
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         command:
