@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: trailarr
-        image: nandyalu/trailarr:0.14.4
+        image: nandyalu/trailarr:0.14.5
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
