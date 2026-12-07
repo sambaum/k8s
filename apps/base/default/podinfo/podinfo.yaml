@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: podinfo
-        image: stefanprodan/podinfo:6.17.0
+        image: stefanprodan/podinfo:7.0.0
         securityContext: { runAsNonRoot: true, runAsUser: 100, allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
