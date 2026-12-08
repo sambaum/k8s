@@ -79,7 +79,7 @@ spec:
           failureThreshold: 3
 
       - name: immich-folder-album-creator-fotos
-        image: salvoxia/immich-folder-album-creator:2.0.3
+        image: salvoxia/immich-folder-album-creator:2.1.0
         securityContext: { runAsNonRoot: true, allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
@@ -113,7 +113,7 @@ spec:
           value: "-1"
 
       - name: immich-folder-album-creator-videos
-        image: salvoxia/immich-folder-album-creator:2.0.3
+        image: salvoxia/immich-folder-album-creator:2.1.0
         securityContext: { runAsNonRoot: true, allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
