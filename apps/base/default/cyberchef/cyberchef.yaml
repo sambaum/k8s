@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: cyberchef
-        image: mpepping/cyberchef:v11.6.0
+        image: mpepping/cyberchef:v11.7.0
         imagePullPolicy: Always
         securityContext: { allowPrivilegeEscalation: false, runAsNonRoot: true, capabilities: { drop: [ ALL ] } }
         ports:
