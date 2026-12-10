@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: httpd
-        image: httpd:2.4.71
+        image: httpd:2.4.72
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
