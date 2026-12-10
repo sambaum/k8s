@@ -20,7 +20,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: alloy
-        image: grafana/alloy:v1.22.0
+        image: grafana/alloy:v1.22.1
         securityContext: { allowPrivilegeEscalation: false }
         args:
         - run
