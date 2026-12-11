@@ -75,7 +75,7 @@
     // Prevent automated major- and minor- and patch-upgrades for below packages
     {
       "matchPackageNames": [
-        "home-assistant"
+        "ghcr.io/home-assistant/home-assistant"
       ],
       "minor": {
         "automerge": false

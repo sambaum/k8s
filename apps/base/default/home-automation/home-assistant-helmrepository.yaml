@@ -1,8 +1,0 @@
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: HelmRepository
-metadata:
-  name: pajikos
-  namespace: flux-system
-spec:
-  interval: 30m
-  url: https://pajikos.github.io/home-assistant-helm-chart/

@@ -1,0 +1,120 @@
+# Plain manifests, replacing the pajikos Helm chart (2026-12): the chart's
+# appVersion lagged the core release, and image.tag in HelmRelease values is not
+# tracked by Renovate, while a plain image: line is.
+# Config lives in /conf/default/home-assistant on the node (subPath of
+# local-conf-pvc, same pattern as zigbee2mqtt). The overlay adds the TTS cache and
+# NAS story mounts.
+# The chart also ran an init container that wrote a default configuration.yaml
+# when none existed; this config has its own, so that is not needed.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: home-assistant
+  namespace: default
+  labels:
+    app.kubernetes.io/name: home-assistant
+spec:
+  replicas: 1
+  # Single instance on a node-local volume: stop the old pod before starting
+  # the new one.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: home-assistant
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: home-assistant
+    spec:
+      # Home Assistant does not talk to the Kubernetes API.
+      automountServiceAccountToken: false
+      dnsConfig:
+        options:
+        - name: ndots
+          value: "1"
+      containers:
+      - name: home-assistant
+        image: ghcr.io/home-assistant/home-assistant:2026.12.2
+        ports:
+        - name: http
+          containerPort: 8123
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /
+            port: http
+          failureThreshold: 3
+          periodSeconds: 20
+          timeoutSeconds: 2
+        readinessProbe:
+          httpGet:
+            path: /
+            port: http
+          failureThreshold: 3
+          periodSeconds: 10
+          timeoutSeconds: 1
+        volumeMounts:
+        - name: config
+          mountPath: /config
+          subPath: home-assistant
+      volumes:
+      - name: config
+        persistentVolumeClaim:
+          claimName: local-conf-pvc
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: home-assistant
+  namespace: default
+  labels:
+    app.kubernetes.io/name: home-assistant
+spec:
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+  selector:
+    app.kubernetes.io/name: home-assistant
+---
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: home-assistant
+  namespace: default
+  labels:
+    app.kubernetes.io/name: home-assistant
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+    gethomepage.dev/description: Open source home automation
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/group: More Apps
+    gethomepage.dev/icon: home-assistant.svg
+    gethomepage.dev/name: Home Assistant
+    gethomepage.dev/pod-selector: app.kubernetes.io/name=home-assistant
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - homeassistant.example.com # will be overwritten in overlay
+    secretName: homeassistant-tls
+  rules:
+  - host: homeassistant.example.com # will be overwritten in overlay
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: home-assistant
+            port:
+              number: 8080
+
+# Install HACS:
+# mkdir -p custom_components/hacs
+# wget https://github.com/hacs/integration/releases/download/2.0.5/hacs.zip
+# unzip hacs.zip
+# rm hacs.zip
