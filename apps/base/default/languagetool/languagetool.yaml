@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: languagetool
-        image: meyay/languagetool:6.8-15
+        image: meyay/languagetool:6.8-16
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
