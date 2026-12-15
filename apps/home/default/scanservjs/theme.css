@@ -1,0 +1,96 @@
+/* Modern look for the scan page. Pure CSS on top of the stock UI; only the
+   Inter font comes from a CDN (falls back to the system font when offline). */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.0/index.css");
+
+.v-application {
+  --sc-bg: #f4f6fa;
+  --sc-card: #ffffff;
+  --sc-line: #e3e7ee;
+  --sc-text: #1f2937;
+  --sc-muted: #667085;
+  --sc-accent: #206bc4;
+  --sc-radius: 12px;
+  --sc-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .08);
+}
+.v-application.v-theme--dark {
+  --sc-bg: #0f141d;
+  --sc-card: #1a2230;
+  --sc-line: #2a3446;
+  --sc-text: #e6e9ef;
+  --sc-muted: #9aa4b5;
+  --sc-accent: #4da3ff;
+  --sc-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+
+.v-application,
+.v-application *:not(.v-icon):not(svg):not(path) {
+  font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+}
+.v-application { background: var(--sc-bg) !important; color: var(--sc-text) !important; font-feature-settings: "cv11", "ss01"; }
+
+/* top bar */
+.v-application .v-toolbar {
+  background: var(--sc-card) !important;
+  color: var(--sc-text) !important;
+  border-bottom: 1px solid var(--sc-line);
+  box-shadow: none !important;
+}
+.v-application .v-toolbar-title { font-weight: 700; letter-spacing: -.01em; }
+.v-application .v-toolbar-items .v-btn {
+  text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 14px;
+  color: var(--sc-muted); border-radius: 8px; margin: 0 2px;
+}
+.v-application .v-toolbar-items .v-btn:hover,
+.v-application .v-toolbar-items .v-btn.v-btn--active { color: var(--sc-accent); background: color-mix(in srgb, var(--sc-accent) 10%, transparent); }
+
+/* the three scan columns become cards */
+.v-main .v-row:has(> .v-col--cols-md-6) { margin: 0; gap: 16px; align-items: stretch; }
+.v-main .v-row:has(> .v-col--cols-md-6) > .v-col {
+  background: var(--sc-card);
+  border: 1px solid var(--sc-line);
+  border-radius: var(--sc-radius);
+  box-shadow: var(--sc-shadow);
+  padding: 20px;
+  margin-bottom: 0 !important;
+}
+@media (min-width: 960px) {
+  .v-main .v-row:has(> .v-col--cols-md-6) > .v-col--cols-md-3 { flex: 0 0 calc(25% - 10.67px); max-width: calc(25% - 10.67px); }
+  .v-main .v-row:has(> .v-col--cols-md-6) > .v-col--cols-md-6 { flex: 0 0 calc(50% - 10.67px); max-width: calc(50% - 10.67px); }
+}
+@media (max-width: 959px) {
+  .v-main .v-row:has(> .v-col--cols-md-6) > .v-col { flex: 0 0 100%; max-width: 100%; }
+}
+.v-main .v-row:has(> .v-col--cols-md-6) > .v-col--cols-md-6 canvas,
+.v-main .v-row:has(> .v-col--cols-md-6) > .v-col--cols-md-6 img { border-radius: 8px; }
+
+/* form fields: boxed instead of underlined */
+.v-application .v-field--variant-plain {
+  background: color-mix(in srgb, var(--sc-text) 3%, transparent);
+  border: 1px solid var(--sc-line);
+  border-radius: 8px;
+  padding: 4px 10px 2px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.v-application .v-field--variant-plain .v-field__outline::before,
+.v-application .v-field--variant-plain .v-field__outline::after { display: none; }
+.v-application .v-field--variant-plain:hover { border-color: color-mix(in srgb, var(--sc-text) 30%, transparent); }
+.v-application .v-field--variant-plain.v-field--focused {
+  border-color: var(--sc-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-accent) 22%, transparent);
+}
+.v-application .v-field-label { font-size: 13px; color: var(--sc-muted) !important; opacity: 1; }
+.v-application .v-input__details { min-height: 4px; padding-top: 2px; }
+.v-application .v-input { margin-bottom: 6px; }
+
+/* Scan / Preview / Clear on one row */
+.v-main .v-col .d-flex.flex-row-reverse.flex-wrap { flex-wrap: nowrap !important; gap: 6px; margin-top: 4px; }
+.v-main .v-col .d-flex.flex-row-reverse.flex-wrap > .v-btn { flex: 1 1 0; margin: 0 !important; min-width: 0; height: 38px; }
+
+/* buttons */
+.v-application .v-btn { text-transform: none; letter-spacing: 0; font-weight: 600; border-radius: 8px; }
+.v-application .v-btn--variant-tonal { box-shadow: none; }
+
+/* sliders and the read-only value fields on the right */
+.v-application .v-slider .v-slider-track__fill,
+.v-application .v-slider-thumb__surface { background: var(--sc-accent) !important; }
+.v-application .v-slider .v-slider-track__background { background: var(--sc-line) !important; opacity: 1; }

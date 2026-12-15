@@ -1,0 +1,11 @@
+resources:
+- scanservjs.yaml
+
+# Generic defaults. An overlay replaces the files (behavior: replace); the
+# generated name carries a content hash, so editing them rolls the pod.
+configMapGenerator:
+- name: scanservjs-config
+  namespace: default
+  files:
+  - airscan.conf
+  - config.local.js

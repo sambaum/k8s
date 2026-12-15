@@ -1,0 +1,63 @@
+resources:
+- ../../../base/default/scanservjs/
+patches:
+- target:
+    kind: Ingress
+    name: scanservjs-ingress
+  patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: scan.int.sambaum.ch
+    - op: replace
+      path: /spec/tls/0/hosts
+      value: [scan.int.sambaum.ch]
+    - op: replace
+      path: /metadata/annotations/cert-manager.io~1cluster-issuer
+      value: letsencrypt-production
+    # Inject the theme (theme.css) and the one-click scan profiles (profiles.js)
+    - op: add
+      path: /metadata/annotations/nginx.ingress.kubernetes.io~1configuration-snippet
+      value: |
+        proxy_set_header Accept-Encoding "";
+        sub_filter '</head>' '<link rel="stylesheet" href="/theme.css"></head>';
+        sub_filter '</body>' '<script src="/profiles.js"></script></body>';
+        sub_filter_once on;
+
+- target:
+    kind: Deployment
+    name: scanservjs
+  patch: |-
+    - op: add
+      path: /spec/template/spec/containers/0/volumeMounts/-
+      value:
+        mountPath: /consume
+        name: nas-sam
+        subPath: P-Consume
+    - op: add
+      path: /spec/template/spec/containers/0/volumeMounts/-
+      value:
+        mountPath: /usr/lib/scanservjs/client/profiles.js
+        name: config
+        subPath: profiles.js
+    - op: add
+      path: /spec/template/spec/containers/0/volumeMounts/-
+      value:
+        mountPath: /usr/lib/scanservjs/client/theme.css
+        name: config
+        subPath: theme.css
+    - op: add
+      path: /spec/template/spec/volumes/-
+      value:
+        name: nas-sam
+        persistentVolumeClaim:
+          claimName: truenas-sam-pvc
+
+configMapGenerator:
+- name: scanservjs-config
+  namespace: default
+  behavior: replace
+  files:
+  - airscan.conf
+  - config.local.js
+  - profiles.js
+  - theme.css

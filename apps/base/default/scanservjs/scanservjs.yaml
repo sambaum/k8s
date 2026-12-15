@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scanservjs
+  namespace: default
+  labels:
+    app: scanservjs
+  annotations:
+    # image runs as root; actions may need to chown scans to another uid
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scanservjs
+  template:
+    metadata:
+      labels:
+        app: scanservjs
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: scanservjs
+        image: sbs20/scanservjs:3.3.0
+        securityContext: { allowPrivilegeEscalation: false }
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+        volumeMounts:
+        - mountPath: /etc/sane.d/airscan.conf
+          name: config
+          subPath: airscan.conf
+        - mountPath: /etc/scanservjs/config.local.js
+          name: config
+          subPath: config.local.js
+        env:
+        - name: TZ
+          value: 'Europe/Zurich'
+      volumes:
+      - name: config
+        configMap:
+          name: scanservjs-config
+      dnsConfig:
+        options:
+        - name: ndots
+          value: "1"
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: scanservjs-service
+  namespace: default
+spec:
+  selector:
+    app: scanservjs
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: scanservjs-ingress
+  namespace: default
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: '600'
+    nginx.ingress.kubernetes.io/proxy-send-timeout: '600'
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+    gethomepage.dev/description: Scan to Paperless
+    gethomepage.dev/enabled: 'true'
+    gethomepage.dev/group: Other
+    gethomepage.dev/icon: scanservjs.png
+    gethomepage.dev/name: Scanner
+    gethomepage.dev/pod-selector: app=scanservjs
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - 'scan.example.com'
+    secretName: scanservjs-tls
+  rules:
+  - host: scan.example.com
+    http:
+      paths:
+      - pathType: Prefix
+        path: '/'
+        backend:
+          service:
+            name: scanservjs-service
+            port:
+              number: 8080
