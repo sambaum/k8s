@@ -24,6 +24,15 @@ spec:
       securityContext:
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+      - name: fix-permissions # history blob dir was created as root:33 without group write, so www-data (33) could not store blobs (linked files, history flush)
+        image: busybox:1.38.0
+        securityContext: { allowPrivilegeEscalation: false }
+        command: [ "sh", "-c", "mkdir -p /data/history/overleaf-project-blobs && chown -R 33:33 /data/history/overleaf-project-blobs" ]
+        volumeMounts:
+        - mountPath: /data
+          name: config
+          subPath: overleaf/overleaf/data
       containers:
       - name: overleaf
         image: tuetenk0pp/sharelatex-full:6.3.4
@@ -56,6 +65,8 @@ spec:
           value: https://overleaf.example.com
         - name: NGINX_WORKER_PROCESSES
           value: '1' # default is auto (= CPU count); 1 is enough for a single-user instance
+        - name: ENABLED_LINKED_FILE_TYPES
+          value: project_file,project_output_file,url # enables "New file -> From another project" (shared letter template)
         - name: OVERLEAF_INVITE_TOKEN_SECRET
           valueFrom:
             secretKeyRef:
