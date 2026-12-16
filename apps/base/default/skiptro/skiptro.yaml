@@ -25,7 +25,7 @@ spec:
       containers:
       - name: skiptro
         # image: mikesilvo/skiptro:v0.20.3
-        image: mikesilvo/skiptro:v1.4.0
+        image: mikesilvo/skiptro:v1.5.0
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         volumeMounts:
