@@ -56,6 +56,9 @@ configMapGenerator:
 - name: scanservjs-config
   namespace: default
   behavior: replace
+  options:
+    annotations:
+      kustomize.toolkit.fluxcd.io/substitute: disabled # JS files contain ${...} template literals
   files:
   - airscan.conf
   - config.local.js
