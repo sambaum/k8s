@@ -63,9 +63,11 @@ spec:
         - name: MEMORY # JVM heap; the container limit below leaves room for the JVM's own overhead
           value: 2G
         - name: MODE
-          value: survival
+          value: creative
+        - name: FORCE_GAMEMODE # everyone gets MODE on every join, not just first-time players
+          value: 'true'
         - name: DIFFICULTY
-          value: easy
+          value: peaceful
         - name: ONLINE_MODE # false = no Microsoft account check, anyone on the LAN can join under any name. Changing it later changes every player's identity (inventory, ops)
           value: 'false'
         - name: MOTD
