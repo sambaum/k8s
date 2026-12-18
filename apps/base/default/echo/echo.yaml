@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: echo
-        image: mendhak/http-https-echo:43
+        image: mendhak/http-https-echo:44
         imagePullPolicy: Always
         securityContext: { runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, allowPrivilegeEscalation: false, capabilities: { drop: [ ALL ] } }
         ports:
