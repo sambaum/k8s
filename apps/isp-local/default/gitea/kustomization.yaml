@@ -5,15 +5,22 @@ patches:
     kind: Deployment
     name: gitea
   patch: |-
-    - op: replace
-      path: /spec/template/spec/containers/0/env/4/value
-      value: http://gitea.lab.local/
-    - op: replace
-      path: /spec/template/spec/containers/0/env/5/value
-      value: gitea.lab.local
-    - op: replace
-      path: /spec/template/spec/containers/0/env/7/value
-      value: ws526-vm
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: gitea
+    spec:
+      template:
+        spec:
+          containers:
+          - name: gitea
+            env:
+            - name: GITEA__server__ROOT_URL
+              value: http://gitea.lab.local/
+            - name: GITEA__server__DOMAIN
+              value: gitea.lab.local
+            - name: GITEA__server__SSH_DOMAIN
+              value: ws526-vm
 - target:
     kind: Ingress
     name: gitea-ingress
@@ -21,8 +28,5 @@ patches:
     - op: replace
       path: /spec/rules/0/host
       value: gitea.lab.local
-    - op: replace
-      path: /spec/tls/0/hosts
-      value: [gitea.lab.local]
-    - op: remove
+    - op: remove # plain HTTP on the LAN, no certificate
       path: /spec/tls

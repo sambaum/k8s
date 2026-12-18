@@ -6,18 +6,24 @@ patches:
     kind: Deployment
     name: gitea
   patch: |-
-    - op: replace
-      path: /spec/template/spec/containers/0/env/4/value
-      value: https://gitea.int.sambaum.ch/
-    - op: replace
-      path: /spec/template/spec/containers/0/env/5/value
-      value: gitea.int.sambaum.ch
-    - op: replace
-      path: /spec/template/spec/containers/0/env/7/value
-      value: git.int.sambaum.ch
-    - op: replace
-      path: /spec/template/spec/containers/0/env/8/value
-      value: '22'
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: gitea
+    spec:
+      template:
+        spec:
+          containers:
+          - name: gitea
+            env:
+            - name: GITEA__server__ROOT_URL
+              value: https://gitea.int.sambaum.ch/
+            - name: GITEA__server__DOMAIN
+              value: gitea.int.sambaum.ch
+            - name: GITEA__server__SSH_DOMAIN
+              value: git.int.sambaum.ch
+            - name: GITEA__server__SSH_PORT
+              value: '22'
 - target:
     kind: Ingress
     name: gitea-ingress

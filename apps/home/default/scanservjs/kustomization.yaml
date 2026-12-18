@@ -5,34 +5,30 @@ patches:
     kind: Ingress
     name: scanservjs-ingress
   patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: scan.int.sambaum.ch
+    - op: replace
+      path: /spec/tls/0/hosts
+      value: [scan.int.sambaum.ch]
+    - op: replace
+      path: /metadata/annotations/cert-manager.io~1cluster-issuer
+      value: letsencrypt-production
+# Non-standard: inject the theme (theme.css) and the one-click scan profiles (profiles.js)
+- target:
+    kind: Ingress
+    name: scanservjs-ingress
+  patch: |-
     apiVersion: networking.k8s.io/v1
     kind: Ingress
     metadata:
       name: scanservjs-ingress
       annotations:
-        cert-manager.io/cluster-issuer: letsencrypt-production
-        # Inject the theme (theme.css) and the one-click scan profiles (profiles.js)
         nginx.ingress.kubernetes.io/configuration-snippet: |-
           proxy_set_header Accept-Encoding "";
           sub_filter '</head>' '<link rel="stylesheet" href="/theme.css"></head>';
           sub_filter '</body>' '<script src="/profiles.js"></script></body>';
           sub_filter_once on;
-    spec:
-      # tls and rules have no merge key, so they replace the base list entirely
-      tls:
-      - hosts: [scan.int.sambaum.ch]
-        secretName: scanservjs-tls
-      rules:
-      - host: scan.int.sambaum.ch
-        http:
-          paths:
-          - pathType: Prefix
-            path: /
-            backend:
-              service:
-                name: scanservjs-service
-                port:
-                  number: 8080
 
 - target:
     kind: Deployment
