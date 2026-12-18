@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: gitea
-        image: gitea/gitea:28.4.0
+        image: gitea/gitea:28.5.0
         securityContext: { allowPrivilegeEscalation: false }
         ports:
         - containerPort: 3000
