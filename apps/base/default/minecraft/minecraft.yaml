@@ -1,0 +1,118 @@
+# Minecraft Java Edition server for the kids. LAN only: a MetalLB address, no
+# ingress, no certificate (it is plain TCP, not HTTP).
+#
+# Players add the server in the game under Multiplayer -> Add Server, with the
+# MetalLB address (the same address as syslog-ng, see cluster-settings).
+#
+# A client can only join a server of the same version, so VERSION is pinned to
+# what the clients run. When the launcher updates the game, set VERSION to the
+# new release (or LATEST to follow Mojang on every pod restart, at the cost of
+# updates happening on any restart). Upgrading a world is one-way: back up the
+# data volume first, a world saved by a newer version does not open in an older one.
+#
+# MODE and DIFFICULTY only apply when the world is created. For an existing
+# world change them in-game with /gamemode and /difficulty (operator), or edit
+# server.properties in the data volume and restart.
+#
+# EULA=TRUE means you accept the Minecraft EULA https://aka.ms/MinecraftEULA
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minecraft
+  namespace: default
+  labels:
+    app: minecraft
+  annotations:
+    # image starts as root and drops to uid 1000 itself after fixing the volume permissions
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: minecraft
+  template:
+    metadata:
+      labels:
+        app: minecraft
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: minecraft
+        image: itzg/minecraft-server:2026.12.0
+        securityContext: { allowPrivilegeEscalation: false }
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 25565
+        env:
+        - name: TZ
+          value: Europe/Zurich
+        - name: EULA
+          value: 'TRUE'
+        - name: TYPE
+          value: VANILLA
+        - name: VERSION # pinned to match the clients; bump together with them (LATEST follows Mojang)
+          value: '26.2'
+        - name: MEMORY # JVM heap; the container limit below leaves room for the JVM's own overhead
+          value: 2G
+        - name: MODE
+          value: survival
+        - name: DIFFICULTY
+          value: easy
+        - name: MOTD
+          value: Familienserver
+        - name: MAX_PLAYERS
+          value: '10'
+        - name: VIEW_DISTANCE
+          value: '10'
+        - name: ENABLE_RCON # not exposed outside the pod, but nothing needs it either
+          value: 'false'
+        volumeMounts:
+        - mountPath: /data
+          name: data
+          subPath: minecraft
+        resources:
+          requests:
+            memory: 2560Mi
+          limits:
+            memory: 3Gi
+        readinessProbe:
+          exec:
+            command: [ mc-health ]
+          initialDelaySeconds: 60 # first start downloads the server jar and generates the world
+          periodSeconds: 20
+        livenessProbe:
+          exec:
+            command: [ mc-health ]
+          initialDelaySeconds: 300
+          periodSeconds: 60
+          failureThreshold: 5
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: local-data-pvc
+      dnsConfig:
+        options:
+        - name: ndots
+          value: "1"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: minecraft
+  namespace: default
+  annotations:
+    metallb.universe.tf/allow-shared-ip: 'share-syslog-ng'
+spec:
+  type: LoadBalancer
+  loadBalancerIP: '${MINECRAFT_LOADBALANCER_IP}'
+  selector:
+    app: minecraft
+  ports:
+  - protocol: TCP
+    port: 25565
+    targetPort: 25565
