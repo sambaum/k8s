@@ -10,9 +10,12 @@
 # updates happening on any restart). Upgrading a world is one-way: back up the
 # data volume first, a world saved by a newer version does not open in an older one.
 #
-# MODE and DIFFICULTY only apply when the world is created. For an existing
-# world change them in-game with /gamemode and /difficulty (operator), or edit
-# server.properties in the data volume and restart.
+# The world is created by the server itself on first start (add a SEED env var
+# before that first start to choose it). DIFFICULTY is applied on every restart.
+# MODE is only the starting mode of players who join for the first time; a player
+# who has joined before keeps their own mode unless FORCE_GAMEMODE=true is set.
+# An operator (OPS env var, comma-separated player names) can change both in-game
+# with /gamemode and /difficulty.
 #
 # EULA=TRUE means you accept the Minecraft EULA https://aka.ms/MinecraftEULA
 apiVersion: apps/v1
@@ -63,6 +66,8 @@ spec:
           value: survival
         - name: DIFFICULTY
           value: easy
+        - name: ONLINE_MODE # false = no Microsoft account check, anyone on the LAN can join under any name. Changing it later changes every player's identity (inventory, ops)
+          value: 'false'
         - name: MOTD
           value: Familienserver
         - name: MAX_PLAYERS
