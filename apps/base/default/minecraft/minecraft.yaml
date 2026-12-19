@@ -1,8 +1,16 @@
 # Minecraft Java Edition server for the kids. LAN only: a MetalLB address, no
 # ingress, no certificate (it is plain TCP, not HTTP).
 #
-# Players add the server in the game under Multiplayer -> Add Server, with the
-# MetalLB address (the same address as syslog-ng, see cluster-settings).
+# THIS IS THE TEMPLATE FOR EVERY SERVER (survival, easy, port 25565). A server is
+# one world with one set of settings, so each further world is its own instance:
+# copy apps/home/default/minecraft-creative, change the name suffix, the data
+# subPath, the Service port and the settings it should differ in. All instances
+# share this one image/VERSION, so a game update is changed in a single place.
+#
+# Players add the server in the game under Multiplayer -> Add Server, by name
+# (minecraft.int.sambaum.ch) or by the MetalLB address (shared with syslog-ng,
+# see cluster-settings). 25565 is the game's default port and is not typed;
+# other instances are reached on their own port, or by an SRV record in DNS.
 #
 # A client can only join a server of the same version, so VERSION is pinned to
 # what the clients run. When the launcher updates the game, set VERSION to the
@@ -63,11 +71,11 @@ spec:
         - name: MEMORY # JVM heap; the container limit below leaves room for the JVM's own overhead
           value: 2G
         - name: MODE
-          value: creative
+          value: survival
         - name: FORCE_GAMEMODE # everyone gets MODE on every join, not just first-time players
           value: 'true'
         - name: DIFFICULTY
-          value: peaceful
+          value: easy
         - name: ONLINE_MODE # false = no Microsoft account check, anyone on the LAN can join under any name. Changing it later changes every player's identity (inventory, ops)
           value: 'false'
         - name: MOTD

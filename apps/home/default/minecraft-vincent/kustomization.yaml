@@ -1,0 +1,40 @@
+# Third Minecraft world: Vincent's survival world (moved from his launcher), port 25567
+# of the same address. Everything else (image, VERSION, memory, survival/easy) comes
+# from the shared template.
+nameSuffix: -vincent
+
+labels:
+- includeSelectors: true
+  pairs:
+    app: minecraft-vincent
+
+resources:
+- ../../../base/default/minecraft/
+
+patches:
+- target:
+    kind: Deployment
+    name: minecraft
+  patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: minecraft
+    spec:
+      template:
+        spec:
+          containers:
+          - name: minecraft
+            env:
+            - name: MOTD
+              value: Familienserver Vincent
+            volumeMounts:
+            - mountPath: /data
+              subPath: minecraft-vincent
+- target:
+    kind: Service
+    name: minecraft
+  patch: |-
+    - op: replace
+      path: /spec/ports/0/port
+      value: 25567
