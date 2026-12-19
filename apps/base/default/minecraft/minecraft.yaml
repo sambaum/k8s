@@ -64,8 +64,16 @@ spec:
           value: Europe/Zurich
         - name: EULA
           value: 'TRUE'
+        # Fabric server + SkinsRestorer: with ONLINE_MODE false the server cannot tell
+        # players' skins, the mod fetches them from Mojang by name so everybody sees each
+        # other's real skin. The world format stays vanilla. The jar bundles Fabric API
+        # and lists 26.4 (not 26.4.1) as its game version; it must support every VERSION
+        # below, so check it before bumping VERSION. sha512 of the jar:
+        # 666d66ca844e4c55815f60b9890b3d938063ccdc7ad4c32f450c12aea980d642f8ef0a524f776994ed7ad2b5633b3a5a9596846f8a62dbac45e39cdd81c5dda4
         - name: TYPE
-          value: VANILLA
+          value: FABRIC
+        - name: MODS
+          value: https://cdn.modrinth.com/data/TsLS8Py5/versions/9EKvRiVd/SkinsRestorer-Mod-Fabric-15.12.7.jar
         - name: VERSION # pinned to match the clients; bump together with them (LATEST follows Mojang)
           value: '26.4.1'
         - name: MEMORY # JVM heap; the container limit below leaves room for the JVM's own overhead
