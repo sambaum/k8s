@@ -1,0 +1,42 @@
+# Fifth Minecraft world: the flamingo world, port 25569 of the same address.
+# Same template as the others plus the Flamingo mod. The mod jar is not downloaded:
+# it is copied by hand into /data/default/minecraft/flamingo/mods (the template's MODS
+# only adds SkinsRestorer; jars that are already in that folder are kept).
+# Clients need the same flamingo jar and Fabric API, see the flamingo-mod repo.
+nameSuffix: -flamingo
+
+labels:
+- includeSelectors: true
+  pairs:
+    app: minecraft-flamingo
+
+resources:
+- ../../../../base/default/minecraft/
+
+patches:
+- target:
+    kind: Deployment
+    name: minecraft
+  patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: minecraft
+    spec:
+      template:
+        spec:
+          containers:
+          - name: minecraft
+            env:
+            - name: MOTD
+              value: Flamingo World
+            volumeMounts:
+            - mountPath: /data
+              subPath: minecraft/flamingo
+- target:
+    kind: Service
+    name: minecraft
+  patch: |-
+    - op: replace
+      path: /spec/ports/0/port
+      value: 25569
