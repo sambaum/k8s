@@ -1,0 +1,3 @@
+# First Minecraft world: survival, easy, port 25565. No patches: this is the shared template as is.
+resources:
+- ../../../../base/default/minecraft/

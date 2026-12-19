@@ -9,7 +9,7 @@ labels:
     app: minecraft-vincent
 
 resources:
-- ../../../base/default/minecraft/
+- ../../../../base/default/minecraft/
 
 patches:
 - target:
@@ -30,7 +30,7 @@ patches:
               value: Family Server Vincent
             volumeMounts:
             - mountPath: /data
-              subPath: minecraft-vincent
+              subPath: minecraft/vincent
 - target:
     kind: Service
     name: minecraft

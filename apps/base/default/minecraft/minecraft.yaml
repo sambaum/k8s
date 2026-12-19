@@ -3,7 +3,7 @@
 #
 # THIS IS THE TEMPLATE FOR EVERY SERVER (survival, easy, port 25565). A server is
 # one world with one set of settings, so each further world is its own instance:
-# copy apps/home/default/minecraft-creative, change the name suffix, the data
+# copy apps/home/default/minecraft/creative, change the name suffix, the data
 # subPath, the Service port and the settings it should differ in. All instances
 # share this one image/VERSION, so a game update is changed in a single place.
 #
@@ -67,7 +67,7 @@ spec:
         - name: TYPE
           value: VANILLA
         - name: VERSION # pinned to match the clients; bump together with them (LATEST follows Mojang)
-          value: '26.2'
+          value: '26.4.1'
         - name: MEMORY # JVM heap; the container limit below leaves room for the JVM's own overhead
           value: 2G
         - name: MODE
@@ -89,7 +89,7 @@ spec:
         volumeMounts:
         - mountPath: /data
           name: data
-          subPath: minecraft
+          subPath: minecraft/survival
         resources:
           requests:
             memory: 2560Mi

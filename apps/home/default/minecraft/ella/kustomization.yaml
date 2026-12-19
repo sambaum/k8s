@@ -1,14 +1,15 @@
-# Second Minecraft world: creative, no monsters, on port 25566 of the same address.
-# Everything else (image, VERSION, memory) comes from the shared template.
-nameSuffix: -creative
+# Fourth Minecraft world: Ella's survival world, port 25568 of the same address.
+# The world is her laptop world "Meowland 3" (saved by Minecraft 26.4.1).
+# Everything else (image, VERSION, memory, survival/easy) comes from the shared template.
+nameSuffix: -ella
 
 labels:
 - includeSelectors: true
   pairs:
-    app: minecraft-creative
+    app: minecraft-ella
 
 resources:
-- ../../../base/default/minecraft/
+- ../../../../base/default/minecraft/
 
 patches:
 - target:
@@ -25,19 +26,15 @@ patches:
           containers:
           - name: minecraft
             env:
-            - name: MODE
-              value: creative
-            - name: DIFFICULTY
-              value: peaceful
             - name: MOTD
-              value: Family Server Creative
+              value: Family Server Ella
             volumeMounts:
             - mountPath: /data
-              subPath: minecraft-creative
+              subPath: minecraft/ella
 - target:
     kind: Service
     name: minecraft
   patch: |-
     - op: replace
       path: /spec/ports/0/port
-      value: 25566
+      value: 25568

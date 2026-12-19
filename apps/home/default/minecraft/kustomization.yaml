@@ -1,2 +1,7 @@
+# One Minecraft server per world, each in its own folder; the shared template is
+# apps/base/default/minecraft.
 resources:
-- ../../../base/default/minecraft/
+- survival
+- creative
+- vincent
+- ella
