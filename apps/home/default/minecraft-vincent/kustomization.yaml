@@ -27,7 +27,7 @@ patches:
           - name: minecraft
             env:
             - name: MOTD
-              value: Familienserver Vincent
+              value: Family Server Vincent
             volumeMounts:
             - mountPath: /data
               subPath: minecraft-vincent

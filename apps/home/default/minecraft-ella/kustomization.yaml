@@ -1,0 +1,41 @@
+# Fourth Minecraft world: Ella's survival world, port 25568 of the same address.
+# Starts empty; worlds from her laptop can be copied into
+# /data/default/minecraft-ella/world (server stopped) later.
+# Everything else (image, VERSION, memory, survival/easy) comes from the shared template.
+nameSuffix: -ella
+
+labels:
+- includeSelectors: true
+  pairs:
+    app: minecraft-ella
+
+resources:
+- ../../../base/default/minecraft/
+
+patches:
+- target:
+    kind: Deployment
+    name: minecraft
+  patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: minecraft
+    spec:
+      template:
+        spec:
+          containers:
+          - name: minecraft
+            env:
+            - name: MOTD
+              value: Family Server Ella
+            volumeMounts:
+            - mountPath: /data
+              subPath: minecraft-ella
+- target:
+    kind: Service
+    name: minecraft
+  patch: |-
+    - op: replace
+      path: /spec/ports/0/port
+      value: 25568

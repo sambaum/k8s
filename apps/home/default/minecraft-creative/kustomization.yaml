@@ -30,7 +30,7 @@ patches:
             - name: DIFFICULTY
               value: peaceful
             - name: MOTD
-              value: Familienserver Kreativ
+              value: Family Server Creative
             volumeMounts:
             - mountPath: /data
               subPath: minecraft-creative

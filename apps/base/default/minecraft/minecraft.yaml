@@ -79,7 +79,7 @@ spec:
         - name: ONLINE_MODE # false = no Microsoft account check, anyone on the LAN can join under any name. Changing it later changes every player's identity (inventory, ops)
           value: 'false'
         - name: MOTD
-          value: Familienserver
+          value: Family Server
         - name: MAX_PLAYERS
           value: '10'
         - name: VIEW_DISTANCE
