@@ -33,6 +33,9 @@ patches:
             # Picked by running the mod's beach finder on 20 seeds: a flat beach 36 blocks from the origin with sea on
             # about half of the ring around it, beach 32 blocks from spawn, river at 100.
             # Only applies to a new world: the folder minecraft/flamingo/world must not exist yet.
+            # Riding a flamingo high up counts as flying: without this the server kicks the player ("Flying is not enabled on this server").
+            - name: ALLOW_FLIGHT
+              value: "TRUE"
             - name: SEED
               value: "20261219"
             volumeMounts:
