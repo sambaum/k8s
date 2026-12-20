@@ -103,11 +103,15 @@ spec:
             memory: 2560Mi
           limits:
             memory: 3Gi
+        startupProbe:
+          exec:
+            command: [ mc-health ]
+          periodSeconds: 5
+          failureThreshold: 60
         readinessProbe:
           exec:
             command: [ mc-health ]
-          initialDelaySeconds: 60 # first start downloads the server jar and generates the world
-          periodSeconds: 20
+          periodSeconds: 5
         livenessProbe:
           exec:
             command: [ mc-health ]
