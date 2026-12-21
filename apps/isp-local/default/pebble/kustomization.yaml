@@ -11,6 +11,58 @@ patches:
     - op: replace
       path: /spec/tls/0/hosts
       value: [pebble.lab.local]
+    # self-signed certificate (created manually, not in git), so the ACME API has a stable CA to trust:
+    # openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=pebble.lab.local" \
+    #   -addext "subjectAltName=DNS:pebble.lab.local" -keyout pebble-tls.key -out pebble-tls.crt
+    # kubectl -n default create secret tls pebble-tls --cert=pebble-tls.crt --key=pebble-tls.key
+    - op: add
+      path: /spec/tls/0/secretName
+      value: pebble-tls
+# Aggressive renewal testing: certificates valid for 5 minutes (base: 90 days).
+# The config is a JSON string, so it is replaced as a whole: keep it in sync with the base.
+- target:
+    kind: ConfigMap
+    name: pebble-config
+  patch: |-
+    - op: replace
+      path: /data/pebble-config.json
+      value: |
+        {
+          "pebble": {
+            "listenAddress": "0.0.0.0:14000",
+            "managementListenAddress": "0.0.0.0:15000",
+            "certificate": "/test/certs/localhost/cert.pem",
+            "privateKey": "/test/certs/localhost/key.pem",
+            "httpPort": 5002,
+            "tlsPort": 5001,
+            "ocspResponderURL": "",
+            "externalAccountBindingRequired": true,
+            "externalAccountMACKeys": {
+              "test-kid-1": "qIM-M2WA1x9w_WkstUuy65SxL4Eoy84FAvDzgrVLHrM"
+            },
+            "retryAfter": {
+              "authz": 3,
+              "order": 5
+            },
+            "keyAlgorithm": "ecdsa",
+            "profiles": {
+              "default": {
+                "description": "Short-lived profile for renewal testing",
+                "validityPeriod": 300
+              }
+            }
+          }
+        }
+# ConfigMap changes don't restart the pod: changing this annotation does.
+# Pebble keeps accounts in memory, a restart wipes them (delete the certbot account on the nodes).
+- target:
+    kind: Deployment
+    name: pebble
+  patch: |-
+    - op: add
+      path: /spec/template/metadata/annotations
+      value:
+        lab.local/pebble-config: validity-300s
 
 # Local lab testing:
 # https://pebble.lab.local/dir
