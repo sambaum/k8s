@@ -31,6 +31,13 @@ patches:
               value: peaceful
             - name: MOTD
               value: Family Server Creative
+            # RCON is only reachable inside the pod (`kubectl exec ... -- rcon-cli <command>`). The startup command
+            # stops water from creating new source blocks on its own (two neighbouring sources used to refill pools
+            # and floods). The rule is stored in the world, so this only repeats it; buckets and dispensers still place water.
+            - name: ENABLE_RCON
+              value: "true"
+            - name: RCON_CMDS_STARTUP
+              value: gamerule waterSourceConversion false
             volumeMounts:
             - mountPath: /data
               subPath: minecraft/creative
