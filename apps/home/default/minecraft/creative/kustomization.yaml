@@ -37,7 +37,7 @@ patches:
             - name: ENABLE_RCON
               value: "true"
             - name: RCON_CMDS_STARTUP
-              value: gamerule waterSourceConversion false
+              value: gamerule water_source_conversion false
             volumeMounts:
             - mountPath: /data
               subPath: minecraft/creative
