@@ -76,7 +76,7 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-staging
     gethomepage.dev/description: MDBList lists for Radarr/Sonarr
-    gethomepage.dev/enabled: 'false'
+    gethomepage.dev/enabled: 'true'
     gethomepage.dev/group: Media
     gethomepage.dev/icon: mdi-format-list-checks
     gethomepage.dev/name: MDBListarr
