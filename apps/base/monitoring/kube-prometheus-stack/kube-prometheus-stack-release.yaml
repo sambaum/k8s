@@ -51,6 +51,11 @@ spec:
         auth.anonymous:
           enabled: true
           org_role: Viewer
+        # update plugins:
+        feature_toggles:
+          pluginsAutoUpdate: true
+        plugins:
+          update_strategy: latest
       persistence:
         type: pvc
         enabled: true
