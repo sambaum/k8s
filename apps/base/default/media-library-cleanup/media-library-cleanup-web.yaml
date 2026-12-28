@@ -1,0 +1,105 @@
+# Read-only report of watched movies and series (Kodi + Emby) joined with Radarr/Sonarr size, to decide what to delete or archive.
+# Same layout as cbee-toolbox: stock python image, code and data on the local-conf PVC (/app), deps installed by entrypoint.sh.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: media-library-cleanup
+  namespace: default
+  labels:
+    app: media-library-cleanup
+  annotations:
+    # image starts as root (uid 0 verified); drops privileges or needs root for volume setup
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: media-library-cleanup
+  template:
+    metadata:
+      labels:
+        app: media-library-cleanup
+      annotations:
+        # runs as root: pip installs into the stock image and the PVC files are root-owned
+        polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
+        polaris.fairwinds.com/runAsPrivileged-exempt: "true"
+        polaris.fairwinds.com/notReadOnlyRootFilesystem-exempt: "true"
+        polaris.fairwinds.com/privilegeEscalationAllowed-exempt: "true"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: media-library-cleanup
+        image: python:3.15-slim
+        securityContext: { allowPrivilegeEscalation: false }
+        imagePullPolicy: IfNotPresent
+        command: [ "/app/entrypoint.sh", "serve" ]
+        env:
+        - name: TZ
+          value: Europe/Zurich
+        ports:
+        - containerPort: 8000
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        volumeMounts:
+        - mountPath: /app
+          name: config
+          subPath: media-library-cleanup
+      volumes:
+      - name: config
+        persistentVolumeClaim:
+          claimName: local-conf-pvc
+      dnsConfig:
+        options:
+        - name: ndots
+          value: "1"
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: media-library-cleanup-service
+  namespace: default
+spec:
+  selector:
+    app: media-library-cleanup
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: media-library-cleanup-ingress
+  namespace: default
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+    gethomepage.dev/description: Watched movies and series with size, for library clean-up
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/group: More Apps
+    gethomepage.dev/icon: mdi-broom
+    gethomepage.dev/name: media-library-cleanup
+    gethomepage.dev/pod-selector: app=media-library-cleanup
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - 'media-library-cleanup.example.com'
+    secretName: media-library-cleanup-tls
+  rules:
+  - host: media-library-cleanup.example.com
+    http:
+      paths:
+      - pathType: Prefix
+        path: '/'
+        backend:
+          service:
+            name: media-library-cleanup-service
+            port:
+              number: 80
