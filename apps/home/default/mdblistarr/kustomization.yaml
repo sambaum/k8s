@@ -1,0 +1,32 @@
+resources:
+- ../../../base/default/mdblistarr/
+patches:
+- target:
+    kind: Deployment
+    name: mdblistarr
+  patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: mdblistarr
+    spec:
+      template:
+        spec:
+          containers:
+          - name: mdblistarr
+            env:
+            - name: CSRF_TRUSTED_ORIGINS
+              value: https://mdblistarr.int.sambaum.ch
+- target:
+    kind: Ingress
+    name: mdblistarr-ingress
+  patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: mdblistarr.int.sambaum.ch
+    - op: replace
+      path: /spec/tls/0/hosts
+      value: [mdblistarr.int.sambaum.ch]
+    - op: replace
+      path: /metadata/annotations/cert-manager.io~1cluster-issuer
+      value: letsencrypt-production

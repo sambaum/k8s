@@ -1,0 +1,100 @@
+# MDBListarr: syncs MDBList lists into Radarr/Sonarr. Configured in its web UI
+# (first visit: /setup creates the admin account, then add the MDBList API key
+# and the Radarr/Sonarr instances by their service names, e.g.
+# http://radarr-service:7878).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mdblistarr
+  namespace: default
+  labels:
+    app: mdblistarr
+  annotations:
+    # image has no USER (runs as root) and writes to the root-owned config volume
+    polaris.fairwinds.com/runAsRootAllowed-exempt: "true"
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mdblistarr
+  template:
+    metadata:
+      labels:
+        app: mdblistarr
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: mdblistarr
+        image: linaspurinis/mdblistarr:2.5.1
+        securityContext: { allowPrivilegeEscalation: false }
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5353
+        volumeMounts:
+        - mountPath: /usr/src/db # SQLite database and encryption keys (secrets/)
+          name: config
+          subPath: mdblistarr
+        env:
+        - name: TZ
+          value: 'Europe/Zurich'
+        - name: PORT
+          value: '5353'
+        - name: CSRF_TRUSTED_ORIGINS # Django rejects form posts from other origins (reverse proxy)
+          value: https://mdblistarr.example.com
+      volumes:
+      - name: config
+        persistentVolumeClaim:
+          claimName: local-conf-pvc
+      dnsConfig:
+        options:
+        - name: ndots
+          value: "1"
+---
+kind: Service
+apiVersion: v1
+metadata:
+  name: mdblistarr-service
+  namespace: default
+spec:
+  selector:
+    app: mdblistarr
+  ports:
+  - protocol: TCP
+    port: 5353
+    targetPort: 5353
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mdblistarr-ingress
+  namespace: default
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+    gethomepage.dev/description: MDBList lists for Radarr/Sonarr
+    gethomepage.dev/enabled: 'false'
+    gethomepage.dev/group: Media
+    gethomepage.dev/icon: mdi-format-list-checks
+    gethomepage.dev/name: MDBListarr
+    gethomepage.dev/pod-selector: app=mdblistarr
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - 'mdblistarr.example.com'
+    secretName: mdblistarr-tls
+  rules:
+  - host: mdblistarr.example.com
+    http:
+      paths:
+      - pathType: Prefix
+        path: '/'
+        backend:
+          service:
+            name: mdblistarr-service
+            port:
+              number: 5353
