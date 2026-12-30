@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: healthchecks
-        image: linuxserver/healthchecks:5.1.20261221
+        image: linuxserver/healthchecks:5.1.20271228
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
