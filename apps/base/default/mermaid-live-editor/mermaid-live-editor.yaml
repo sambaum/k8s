@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: mermaid-live-editor
-        image: ghcr.io/mermaid-js/mermaid-live-editor@sha256:42a0cfba7abc2775b4fee9023634f89515058c950dbf51d9e6342d79a51d3026
+        image: ghcr.io/mermaid-js/mermaid-live-editor@sha256:3a6e361771958a179267e21240a4d2876e5765491a44770d133c2be991bb4663
         securityContext: { runAsNonRoot: true, runAsUser: 101, allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
