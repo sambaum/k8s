@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: lidarr
-        image: linuxserver/lidarr:3.2.1-develop
+        image: linuxserver/lidarr:4.0.0-develop
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
