@@ -3,5 +3,6 @@ resources:
 - kodi-trailer-sync.yaml
 configMapGenerator:
 - name: kodi-trailer-sync-script
+  namespace: default
   files:
   - kodi_trailer_sync.py
