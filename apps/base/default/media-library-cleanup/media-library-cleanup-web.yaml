@@ -1,5 +1,3 @@
-# Read-only report of watched movies and series (Kodi + Emby) joined with Radarr/Sonarr size, to decide what to delete or archive.
-# Same layout as cbee-toolbox: stock python image, code and data on the local-conf PVC (/app), deps installed by entrypoint.sh.
 apiVersion: apps/v1
 kind: Deployment
 metadata:

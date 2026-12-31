@@ -1,0 +1,82 @@
+# Kodi only picks a movie's trailer when it scans/refreshes the movie, so a trailer trailarr downloads
+# later is never used (the library keeps the NFO's YouTube plugin URL). This points movie.c19 in the
+# shared Kodi MariaDB (runs on the deskcube cluster) at the local *-trailer file. Idempotent, one column.
+# Dry run: set APPLY to "0". Script: kodi_trailer_sync.py (ConfigMap kodi-trailer-sync-script).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: kodi-trailer-sync
+  namespace: default
+spec:
+  schedule: "17 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 172800
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
+          dnsConfig:
+            options:
+            - name: ndots
+              value: "1"
+          containers:
+          - name: kodi-trailer-sync
+            image: python:3.15-slim
+            imagePullPolicy: IfNotPresent
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop: ["ALL"]
+            command:
+            - /bin/sh
+            - -c
+            - pip install -q --target /tmp/pm pymysql && python /app/kodi_trailer_sync.py
+            env:
+            - name: HOME
+              value: /tmp
+            - name: PIP_DISABLE_PIP_VERSION_CHECK
+              value: "1"
+            - name: PYTHONPATH
+              value: /tmp/pm
+            - name: TZ
+              value: Europe/Zurich
+            - name: DB_HOST
+              value: mariadb-kodi-db.int.sambaum.ch
+            - name: DB_USER
+              value: kodi
+            - name: DB_PASSWORD
+              value: kodi
+            - name: APPLY
+              value: "1"
+            volumeMounts:
+            - mountPath: /app
+              name: script
+            - mountPath: /tmp
+              name: tmp
+            - mountPath: /media/movies/default
+              name: media
+              subPath: Video/Movies
+              readOnly: true
+            - mountPath: /media/movies/kids
+              name: media
+              subPath: Video/Movies-Kids
+              readOnly: true
+          volumes:
+          - name: script
+            configMap:
+              name: kodi-trailer-sync-script
+          - name: tmp
+            emptyDir: {}
+          - name: media
+            persistentVolumeClaim:
+              claimName: truenas-media-pvc

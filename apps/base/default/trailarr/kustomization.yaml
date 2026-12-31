@@ -1,2 +1,7 @@
 resources:
 - trailarr.yaml
+- kodi-trailer-sync.yaml
+configMapGenerator:
+- name: kodi-trailer-sync-script
+  files:
+  - kodi_trailer_sync.py
