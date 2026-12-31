@@ -24,7 +24,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: sabnzbd
-        image: linuxserver/sabnzbd:5.2.0
+        image: linuxserver/sabnzbd:5.2.1
         securityContext: { allowPrivilegeEscalation: false }
         imagePullPolicy: IfNotPresent
         ports:
