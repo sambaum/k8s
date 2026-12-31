@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: httpbin
-        image: mccutchen/go-httpbin:2.26.0
+        image: mccutchen/go-httpbin:2.27.0
         securityContext: { runAsNonRoot: true, runAsUser: 65532, allowPrivilegeEscalation: false }
         imagePullPolicy: Always
         ports:
